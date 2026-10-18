@@ -16,7 +16,7 @@ const fromLink = back.has("access_token") || back.has("error_description");
 const linkError = back.get("error_description");
 
 let sb = null;
-const s = { ready: false, failed: false, user: null, status: "off", google: false, linkError, fromLink }; // status: off | syncing | saved | error
+const s = { ready: false, failed: false, checked: false, user: null, status: "off", google: false, linkError, fromLink }; // status: off | syncing | saved | error
 const listeners = new Set();
 export const onChange = (fn) => listeners.add(fn);
 const emit = () => listeners.forEach((fn) => fn());
@@ -37,7 +37,7 @@ export async function init() {
     const { createClient } = await import(LIB);
     sb = createClient(PROJECT, KEY, { auth: { flowType: "implicit", persistSession: true, detectSessionInUrl: true } });
   } catch (e) {
-    s.failed = true; emit();
+    s.failed = s.checked = true; emit();
     if (fromLink) location.hash = "#/account";
     return; // offline or blocked: the app simply stays on this device
   }
@@ -53,8 +53,9 @@ export async function init() {
   });
   fetch(`${PROJECT}/auth/v1/settings`, { headers: { apikey: KEY } })
     .then((r) => r.json())
-    .then((j) => { s.google = !!j.external?.google; emit(); })
-    .catch(() => {});
+    .then((j) => { s.google = !!j.external?.google; })
+    .catch(() => {})
+    .finally(() => { s.checked = true; emit(); });
   // Coming back from a sign-in link: once the session is read from the address, show the account screen.
   if (fromLink) { await sb.auth.getSession(); location.hash = "#/account"; }
 }

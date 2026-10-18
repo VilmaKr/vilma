@@ -270,7 +270,7 @@ function account() {
       <input class="search" id="mail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
       <button type="submit" class="btn primary wide" ${c.ready ? "" : "disabled"}>Send me a sign-in link</button>
       <p class="fine" id="mail-msg" role="status">${err || "We e-mail you a link: click it and you're in. It works once, within an hour."}</p>
-    </form>` : c.google ? "" : `<p class="fine">Signing in will open here very soon. Your progress is still saved in this browser.</p>`}
+    </form>` : c.google || c.failed ? "" : c.checked ? `<p class="fine">Signing in will open here very soon. Your progress is still saved in this browser.</p>` : `<p class="fine">One moment…</p>`}
     <p class="fine">We keep only your e-mail and your progress. <a href="privacy.html">Privacy policy</a></p></div></div>`;
   if (document.getElementById("mail")) document.getElementById("mail").value = typed;
   document.getElementById("google")?.addEventListener("click", () => cloud.google());
