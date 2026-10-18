@@ -27,3 +27,6 @@ pnpm-debug.log*
 
 # Cloudflare
 .cloudflare/
+
+# Supabase CLI (local link state)
+supabase/.temp/

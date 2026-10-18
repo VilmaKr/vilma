@@ -1,7 +1,8 @@
-// Screens and navigation (hash routes): #/ · #/lesson/<id> · #/review · #/notebook · #/test
+// Screens and navigation (hash routes): #/ · #/lesson/<id> · #/review · #/notebook · #/test · #/account
 import { elena, sun, SCENES } from "./art.js";
 import { RENDER, SCORED, esc, shuffle } from "./exercises.js";
 import * as store from "./store.js";
+import * as cloud from "./cloud.js";
 import { TOWNS, COMING, LESSONS, lessonById, PLACEMENT } from "../content/course.js";
 
 const view = document.getElementById("view");
@@ -34,6 +35,7 @@ function setNav(route) {
   badge.textContent = due;
   badge.hidden = !due;
   document.getElementById("sun-count").textContent = store.totalSuns();
+  document.getElementById("account-link").textContent = cloud.current().user ? "Account ✓" : "Sign in";
 }
 function talk(pose, mk, en) {
   return `<div class="talk"><div class="elena">${elena(pose)}</div><div class="bubble">${mk ? `<p class="mk">${esc(mk)}</p>` : ""}<p class="en">${esc(en)}</p></div></div>`;
@@ -67,7 +69,7 @@ function home() {
       ${due ? `<a class="btn primary" href="#/review">Review</a>` : ""}</div>` : ""}
     ${TOWNS.map((t, ti) => townBlock(t, ti)).join("")}
     ${COMING.map((c) => `<div class="card town locked"><div class="town-head"><div class="thumb">${SCENES[c.id] ? SCENES[c.id]() : ""}</div><div><p class="eyebrow">Coming soon</p><h2>${esc(c.mk)} · ${esc(c.en)}</h2><p class="muted">${esc(c.line.en)}</p></div></div></div>`).join("")}
-    <p class="fine">Your progress is saved in this browser. Accounts that keep it on every device are on the way.</p>
+    <p class="fine">${savedLine()}</p>
   </div>`;
 }
 function townBlock(t, ti) {
@@ -226,6 +228,66 @@ function notebook() {
   document.getElementById("nb-search").addEventListener("input", (e) => draw(e.target.value.trim().toLowerCase()));
 }
 
+/* ---------- account ---------- */
+function savedLine() {
+  const c = cloud.current();
+  if (c.user) return `Your progress is saved to your account (${esc(c.user.email || "signed in")}).`;
+  return `Your progress is saved in this browser only. <a href="#/account">Sign in</a> to keep it on every device.`;
+}
+let sentTo = null; // e-mail the sign-in link was just sent to
+function account() {
+  setNav("account");
+  const c = cloud.current();
+  if (c.user) {
+    const st = { syncing: ["lake", "Saving…"], saved: ["good", "Saved ✓"], error: ["poppy", "Not saved yet: we'll try again"], off: ["lake", "…"] }[c.status];
+    view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${talk("cheer", "Добредојде!", "Welcome! Your suns, words and reviews are saved to your account. Sign in with the same account on your phone, tablet or computer and you'll find them there.")}
+      <div class="soft"><p class="eyebrow">Твојата сметка · your account</p><div class="row between"><b>${esc(c.user.email || "")}</b><span class="chip ${st[0]}">${st[1]}</span></div></div>
+      <div class="row"><a class="btn primary" href="#/">Back to the journey</a><button type="button" class="btn ghost" id="out">Sign out</button></div>
+      <p class="fine" id="out-msg">Signing out clears this device. Your progress stays safe in your account.</p>
+      <p class="fine">To see or delete your data, see the <a href="privacy.html">privacy policy</a>.</p></div></div>`;
+    document.getElementById("out").addEventListener("click", async (e) => {
+      e.target.disabled = true;
+      const err = await cloud.signOut();
+      if (err) { e.target.disabled = false; document.getElementById("out-msg").textContent = err; }
+      else location.hash = "#/";
+    });
+    return;
+  }
+  if (sentTo) {
+    view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${talk("joy", "Провери ја поштата!", `Check your inbox! We sent a sign-in link to ${sentTo}. Open it on the device where you want to learn. Nothing there after a minute? Look in your spam folder.`)}
+      <div class="row"><button type="button" class="btn" id="again">Use another e-mail</button><a class="btn ghost" href="#/">Back to the journey</a></div></div></div>`;
+    document.getElementById("again").addEventListener("click", () => { sentTo = null; account(); });
+    return;
+  }
+  const typed = document.getElementById("mail")?.value || "";
+  const err = c.linkError ? "This sign-in link has expired or was already used. Ask for a new one below." : "";
+  view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${talk("wave", "Зачувај го напредокот!", "Save your progress! Sign in and your suns, words and reviews follow you on every device. No password needed.")}
+    ${c.failed ? `<p class="fine">Signing in needs an internet connection. Your progress is still saved in this browser.</p>` : ""}
+    ${c.google ? `<button type="button" class="btn wide" id="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
+      ${cloud.EMAIL_READY ? `<p class="fine" style="text-align:center">or</p>` : ""}` : ""}
+    ${cloud.EMAIL_READY ? `<form class="stack" id="mail-form" novalidate>
+      <label for="mail"><b>Your e-mail</b> <span class="fine">· твојата е-пошта</span></label>
+      <input class="search" id="mail" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+      <button type="submit" class="btn primary wide" ${c.ready ? "" : "disabled"}>Send me a sign-in link</button>
+      <p class="fine" id="mail-msg" role="status">${err || "We e-mail you a link: click it and you're in. It works once, within an hour."}</p>
+    </form>` : c.google ? "" : `<p class="fine">Signing in will open here very soon. Your progress is still saved in this browser.</p>`}
+    <p class="fine">We keep only your e-mail and your progress. <a href="privacy.html">Privacy policy</a></p></div></div>`;
+  if (document.getElementById("mail")) document.getElementById("mail").value = typed;
+  document.getElementById("google")?.addEventListener("click", () => cloud.google());
+  document.getElementById("mail-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const input = document.getElementById("mail"), msg = document.getElementById("mail-msg"), btn = e.target.querySelector("button");
+    const email = input.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Please write your full e-mail address, like name@example.com."; input.focus(); return; }
+    btn.disabled = true; msg.textContent = "Sending…";
+    const fail = await cloud.sendLink(email);
+    btn.disabled = false;
+    if (fail) { msg.textContent = fail; return; }
+    sentTo = email;
+    account();
+  });
+}
+
 /* ---------- level test ---------- */
 function test() {
   setNav("test");
@@ -267,8 +329,17 @@ function route() {
   else if (name === "review") review();
   else if (name === "notebook") notebook();
   else if (name === "test") test();
+  else if (name === "account") account();
   else home();
 }
 window.addEventListener("hashchange", route);
 document.getElementById("brand-elena").innerHTML = elena("joy");
 route();
+// Account changes refresh the nav, and the screens that show the account (never a lesson in progress).
+cloud.onChange(() => {
+  const name = location.hash.replace(/^#\/?/, "").split("/")[0];
+  if (name === "account") account();
+  else if (name === "") home();
+  else setNav(name);
+});
+cloud.init();

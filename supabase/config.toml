@@ -1,0 +1,16 @@
+# Supabase settings for the Elena app, pushed with `supabase config push`.
+# Only what is written here is changed on the project; everything else stays as it is.
+project_id = "elena"
+
+[auth]
+# Where students land after the sign-in link or Google.
+site_url = "https://app.macedonianwithvilma.com"
+additional_redirect_urls = ["https://app.macedonianwithvilma.com/", "http://localhost:8000/"]
+
+# "Continue with Google". The key comes from the Google Cloud project "Elena App" (elena-app-512021);
+# the values live in supabase/.env, which is not in git.
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+skip_nonce_check = false
