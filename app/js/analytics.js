@@ -4,7 +4,7 @@
 import * as cloud from "./cloud.js";
 
 // Project key of the PostHog project "Elena": public by design, it can only send events.
-const KEY = "";
+const KEY = "phc_ovMbG4vKpAuXhDmNRbfLT7Bp8gcyqgBauAQBSxv3Ajta";
 const HOST = "https://eu.i.posthog.com";
 const LIB = "https://cdn.jsdelivr.net/npm/posthog-js@1.435.5/+esm";
 

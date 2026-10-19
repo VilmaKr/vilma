@@ -4,7 +4,7 @@
 import { esc } from "./exercises.js";
 import * as cloud from "./cloud.js";
 
-const POSTHOG = "https://eu.posthog.com";
+const POSTHOG = "https://eu.posthog.com/project/312251";
 const KINDS = { wrong: "Mauvaise réponse", typo: "Faute d'orthographe", broken: "Quelque chose ne marche pas", other: "Autre ou question" };
 const DAY = 86400000;
 
