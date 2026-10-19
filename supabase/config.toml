@@ -14,3 +14,23 @@ enabled = true
 client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
 secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
 skip_nonce_check = false
+
+# Sign-in links by e-mail, sent through Resend from mail.macedonianwithvilma.com (verified domain, region eu-west-1).
+# The password is a Resend key that can only send from that domain; it lives in supabase/.env.
+[auth.email.smtp]
+enabled = true
+host = "smtp.resend.com"
+port = 465
+user = "resend"
+pass = "env(SUPABASE_AUTH_EMAIL_SMTP_PASS)"
+admin_email = "elena@mail.macedonianwithvilma.com"
+sender_name = "Elena · Macedonian with Vilma"
+
+# A new student gets the "confirmation" e-mail, a returning one the "magic link": both say the same thing.
+[auth.email.template.confirmation]
+subject = "Your sign-in link for Elena"
+content_path = "./supabase/templates/sign-in.html"
+
+[auth.email.template.magic_link]
+subject = "Your sign-in link for Elena"
+content_path = "./supabase/templates/sign-in.html"

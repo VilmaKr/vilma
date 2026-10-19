@@ -6,9 +6,9 @@ const PROJECT = "https://iwtgcgtzkuhnioggrngn.supabase.co";
 // Publishable key: public by design. The database rules only let each student read and write their own row.
 const KEY = "sb_publishable_SL_qqWKyLUC5DOnOHYeJtw_C5blSSD9";
 const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.2/+esm";
-// Sign-in links by e-mail stay hidden until an e-mail delivery service is set up in Supabase
-// (its built-in sender only reaches the project team). Google sign-in works meanwhile.
-export const EMAIL_READY = false;
+// Sign-in links by e-mail: Supabase sends them through Resend (see supabase/config.toml).
+// Set to false to hide the e-mail form if sending ever stops working; Google sign-in stays.
+export const EMAIL_READY = true;
 
 // The sign-in link brings the student back with the session (or an error) in the address.
 const back = new URLSearchParams(location.hash.replace(/^#/, ""));
