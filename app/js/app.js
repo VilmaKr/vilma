@@ -192,12 +192,13 @@ function run(L, opts = {}) {
     stats.track("lesson_completed", { lesson: L.id, town: L.town.en, suns, score: Math.round(score * 100) });
     const nl = nextLesson();
     // Visitors without an account: the first lesson is the free one, so the only way on is to sign up.
+    // The sign-up buttons come right under the result, with no extra step.
     if (walled("lesson", nl?.id)) {
-      view.innerHTML = `<div class="result"><div class="elena">${elena("cheer")}</div><p class="eyebrow">${esc(L.town.en)} · lesson complete</p><h1>${suns === 3 ? "Браво! Одлично!" : suns === 2 ? "Многу добро!" : "Добро е!"}</h1>
-        <div class="bigsuns">${sunsHTML(suns)}</div><p class="muted">${firstRight} of ${scoredTotal} right on the first try.</p>
-        <p style="max-width:46ch">Create your free account to keep your suns and words, and to open the next stop of the journey.</p>
-        <a class="btn primary" href="#/account">Create my free account</a></div>`;
-      return;
+      signupTop = `<div class="result" style="padding-block:0"><p class="eyebrow">${esc(L.town.en)} · lesson complete</p>
+        <div class="bigsuns">${sunsHTML(suns)}</div><p class="muted">${firstRight} of ${scoredTotal} right on the first try.</p></div>`;
+      stats.track("wall_shown", { from: "first lesson" });
+      window.scrollTo(0, 0);
+      return account();
     }
     view.innerHTML = `<div class="result"><div class="elena">${elena("cheer")}</div><p class="eyebrow">${esc(L.town.en)} · lesson complete</p><h1>${suns === 3 ? "Браво! Одлично!" : suns === 2 ? "Многу добро!" : "Добро е!"}</h1>
       <div class="bigsuns">${sunsHTML(suns)}</div><p class="muted">${firstRight} of ${scoredTotal} right on the first try.</p></div>
@@ -272,6 +273,7 @@ function savedLine() {
   return `Your progress is saved in this browser only. <a href="#/account">Sign in</a> to keep it on every device.`;
 }
 let sentTo = null; // e-mail the sign-in link was just sent to
+let signupTop = ""; // the lesson result shown above the sign-up buttons, right after the free lesson
 function account() {
   setNav("account");
   const c = cloud.current();
@@ -301,7 +303,7 @@ function account() {
   const hello = triedFree()
     ? talk("cheer", "Браво! Продолжи со мене!", "Well done! Create your free account to keep your suns and words and go on with the journey. It takes a few seconds, no password needed. Already have an account? Sign in the same way.")
     : talk("wave", "Здраво! Јас сум Елена.", "Hi! I'm Elena. Create your free account to learn Macedonian with me: your suns, words and reviews follow you on every device. No password needed. Already have an account? Sign in the same way.");
-  view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${hello}
+  view.innerHTML = `<div class="stack" style="margin-top:16px">${signupTop}<div class="card">${hello}
     ${c.failed ? `<p class="fine">Signing in needs an internet connection. Your progress is still saved in this browser.</p>` : ""}
     ${c.google ? `<button type="button" class="btn wide" id="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
       ${cloud.EMAIL_READY ? `<p class="fine" style="text-align:center">or</p>` : ""}` : ""}
@@ -367,6 +369,7 @@ function route() {
   const h = location.hash.replace(/^#\/?/, "");
   const [name, arg] = h.split("/");
   window.scrollTo(0, 0);
+  signupTop = "";
   help.setPlace({ screen: ["lesson", "review", "notebook", "test", "account"].includes(name) ? name : "home" });
   if (name === "vilma") return import("./teacher.js").then((t) => t.show(view));
   stats.page(name || "home");
