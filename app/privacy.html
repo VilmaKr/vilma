@@ -11,6 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
   <link rel="stylesheet" href="css/app.css">
+  <script>
+    // Apply the light/dark choice before the page is drawn, so it never flashes the other colours.
+    try { const t = localStorage.getItem("elena-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <style>
     .legal h2{font-size:1.1rem;margin-top:6px}
     .legal ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
@@ -41,7 +45,7 @@
 
       <div class="card">
         <h2>Without an account</h2>
-        <p>You can use the whole app without an account. Your progress (lessons, suns, words, reviews, streak and level) then stays only in your browser, on your device. Nothing about it is sent to us, unless you choose to send a message with the help button (see below).</p>
+        <p>You can take the level test and your first lesson without an account. To go further, you need a free account. Until you create one, your progress (lessons, suns, words, reviews, streak and level) stays only in your browser, on your device. Nothing about it is sent to us, unless you choose to send a message with the help button (see below).</p>
       </div>
 
       <div class="card">
@@ -53,7 +57,8 @@
           <li><b>Your progress</b>: the same lessons, suns, words, reviews, streak and level as above, so you find them on every device.</li>
           <li><b>Technical sign-in details</b>, such as when you last signed in, to keep your account secure.</li>
         </ul>
-        <p>We use them only to run your account and save your progress. We never sell them, never use them for advertising, and never share them with anyone except the services listed below.</p>
+        <p>Vilma, your teacher, can see each student's e-mail address, when they joined and last came, and a summary of their progress (lessons finished, suns, words, level), to follow how her students are doing.</p>
+        <p>We use them only to run your account, save your progress and help you learn. We never sell them, never use them for advertising, and never share them with anyone except the services listed below.</p>
       </div>
 
       <div class="card">
@@ -72,7 +77,7 @@
         <ul>
           <li><b>Supabase</b> stores accounts and progress, on servers in the European Union (Ireland).</li>
           <li><b>Google</b>, only if you choose "Continue with Google", to confirm who you are.</li>
-          <li><b>An e-mail delivery service</b> sends the sign-in links to your inbox.</li>
+          <li><b>Resend</b> sends the sign-in links to your inbox, from servers in the European Union (Ireland).</li>
           <li><b>Cloudflare</b> delivers the app's pages to your browser.</li>
           <li><b>jsDelivr</b> and <b>Google Fonts</b> deliver code and fonts the app uses. Like any website, they see your device's internet address when your browser downloads these files.</li>
         </ul>
@@ -80,7 +85,7 @@
 
       <div class="card">
         <h2>Cookies and browser storage</h2>
-        <p>The app has no ads, no analytics and no tracking cookies. It uses your browser's storage only to keep your progress and, when you are signed in, to keep you signed in.</p>
+        <p>The app has no ads, no analytics and no tracking cookies. It uses your browser's storage only to keep your progress, your light or dark mode choice and, when you are signed in, to keep you signed in.</p>
       </div>
 
       <div class="card">

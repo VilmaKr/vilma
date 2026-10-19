@@ -1,12 +1,30 @@
 // Screens and navigation (hash routes): #/ · #/lesson/<id> · #/review · #/notebook · #/test · #/account
+// #/vilma is Vilma's private teacher page: nothing links to it and it shows nothing to anyone else.
 import { elena, sun, SCENES } from "./art.js";
 import { RENDER, SCORED, esc, shuffle } from "./exercises.js";
 import * as store from "./store.js";
 import * as cloud from "./cloud.js";
 import * as help from "./help.js";
+import * as stats from "./analytics.js";
 import { TOWNS, COMING, LESSONS, lessonById, PLACEMENT } from "../content/course.js";
 
 const view = document.getElementById("view");
+
+// Sign-in wall. "after-first-lesson": visitors try the level test and their first lesson, then must
+// create an account to go on. "entry": an account is needed before anything. When the sign-in service
+// can't be reached (offline), nobody is locked out.
+const WALL = "after-first-lesson";
+const freeLesson = () => WALL === "entry" ? null : LESSONS.find((l) => l.townIndex === store.get().startTown && l.index === 0);
+const triedFree = () => !!Object.values(store.get().lessons).some((l) => l.done);
+function walled(name, arg) {
+  const c = cloud.current();
+  if (c.user || c.failed || name === "account") return false;
+  if (WALL === "entry") return true;
+  if (name === "test") return false;
+  if (name === "lesson") return triedFree() || arg !== freeLesson()?.id;
+  if (name === "") return triedFree();
+  return true; // review, notebook
+}
 const PRAISE = [["Браво!", "Well done!"], ["Одлично!", "Excellent!"], ["Точно!", "Correct!"], ["Супер!", "Great!"], ["Многу добро!", "Very good!"]];
 const COMFORT = [["Речиси!", "Almost!"], ["Не баш…", "Not quite…"], ["Ништо страшно!", "No problem!"]];
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -171,7 +189,16 @@ function run(L, opts = {}) {
     const score = scoredTotal ? firstRight / scoredTotal : 1;
     if (opts.onFinish) return opts.onFinish(score, firstRight, scoredTotal);
     const suns = store.lessonResult(L.id, score);
+    stats.track("lesson_completed", { lesson: L.id, town: L.town.en, suns, score: Math.round(score * 100) });
     const nl = nextLesson();
+    // Visitors without an account: the first lesson is the free one, so the only way on is to sign up.
+    if (walled("lesson", nl?.id)) {
+      view.innerHTML = `<div class="result"><div class="elena">${elena("cheer")}</div><p class="eyebrow">${esc(L.town.en)} · lesson complete</p><h1>${suns === 3 ? "Браво! Одлично!" : suns === 2 ? "Многу добро!" : "Добро е!"}</h1>
+        <div class="bigsuns">${sunsHTML(suns)}</div><p class="muted">${firstRight} of ${scoredTotal} right on the first try.</p>
+        <p style="max-width:46ch">Create your free account to keep your suns and words, and to open the next stop of the journey.</p>
+        <a class="btn primary" href="#/account">Create my free account</a></div>`;
+      return;
+    }
     view.innerHTML = `<div class="result"><div class="elena">${elena("cheer")}</div><p class="eyebrow">${esc(L.town.en)} · lesson complete</p><h1>${suns === 3 ? "Браво! Одлично!" : suns === 2 ? "Многу добро!" : "Добро е!"}</h1>
       <div class="bigsuns">${sunsHTML(suns)}</div><p class="muted">${firstRight} of ${scoredTotal} right on the first try.</p></div>
       <div class="stack">
@@ -212,6 +239,7 @@ function review() {
     onAnswer: (cur, ok) => store.seeCard(cur.card.id, cur.card.kind, cur.card.ref, ok),
     onFinish: (score, right, total) => {
       store.touchStreak();
+      stats.track("review_completed", { questions: total, remembered: right });
       const n = store.nextDueIn();
       view.innerHTML = `<div class="result"><div class="elena">${elena(score >= 0.7 ? "cheer" : "joy")}</div><h1>${score >= 0.7 ? "Одлично!" : "Добра работа!"}</h1><p class="muted">${right} of ${total} remembered.${n ? ` Next review in ${n} day${n > 1 ? "s" : ""}.` : ""}</p><a class="btn primary" href="#/">Back to the journey</a></div>`;
       setNav("review");
@@ -270,7 +298,10 @@ function account() {
   }
   const typed = document.getElementById("mail")?.value || "";
   const err = c.linkError ? "This sign-in link has expired or was already used. Ask for a new one below." : "";
-  view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${talk("wave", "Зачувај го напредокот!", "Save your progress! Sign in and your suns, words and reviews follow you on every device. No password needed.")}
+  const hello = triedFree()
+    ? talk("cheer", "Браво! Продолжи со мене!", "Well done! Create your free account to keep your suns and words and go on with the journey. It takes a few seconds, no password needed. Already have an account? Sign in the same way.")
+    : talk("wave", "Здраво! Јас сум Елена.", "Hi! I'm Elena. Create your free account to learn Macedonian with me: your suns, words and reviews follow you on every device. No password needed. Already have an account? Sign in the same way.");
+  view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${hello}
     ${c.failed ? `<p class="fine">Signing in needs an internet connection. Your progress is still saved in this browser.</p>` : ""}
     ${c.google ? `<button type="button" class="btn wide" id="google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6.1C.9 16.6 0 20.2 0 24s.9 7.4 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg>Continue with Google</button>
       ${cloud.EMAIL_READY ? `<p class="fine" style="text-align:center">or</p>` : ""}` : ""}
@@ -321,6 +352,7 @@ function test() {
     start = Math.min(start, TOWNS.length - 1);
     store.setLevel("A1", start);
     const t = TOWNS[start];
+    stats.track("level_test_completed", { start: t.en });
     view.innerHTML = `<div class="result"><div class="elena">${elena("cheer")}</div><p class="eyebrow">Твоето ниво · your level</p><h1>A1 · ${esc(t.mk)}</h1>
       <p class="muted" style="max-width:52ch">${start === 0 ? "Let's start at the very beginning, in Skopje. You'll be reading signs by the end of the first lesson!" : `You already know the basics, so your journey starts in ${esc(t.en)}. The earlier towns stay open if you want to review them.`}</p>
       <div class="row" style="justify-content:center"><a class="btn primary" href="#/lesson/${t.lessons[0].id}">Start in ${esc(t.en)}</a><a class="btn" href="#/">See the journey</a></div></div>`;
@@ -336,6 +368,16 @@ function route() {
   const [name, arg] = h.split("/");
   window.scrollTo(0, 0);
   help.setPlace({ screen: ["lesson", "review", "notebook", "test", "account"].includes(name) ? name : "home" });
+  if (name === "vilma") return import("./teacher.js").then((t) => t.show(view));
+  stats.page(name || "home");
+  const c = cloud.current();
+  // A returning student's session takes a moment to load: wait rather than flash the sign-up screen.
+  if (!c.known && walled(name, arg)) {
+    setNav(name);
+    view.innerHTML = `<div class="result"><div class="elena">${elena("joy")}</div><p class="muted">One moment… · Само момент…</p></div>`;
+    return;
+  }
+  if (walled(name, arg)) { stats.track("wall_shown", { from: name || "home" }); return account(); }
   if (name === "lesson" && arg) lesson(arg);
   else if (name === "review") review();
   else if (name === "notebook") notebook();
@@ -347,11 +389,38 @@ window.addEventListener("hashchange", route);
 document.getElementById("brand-elena").innerHTML = elena("joy");
 route();
 // Account changes refresh the nav, and the screens that show the account (never a lesson in progress).
+// Signing in or out opens or closes the wall, so the whole screen is drawn again then.
+let who = `${cloud.current().known}:${cloud.current().user?.id}`;
 cloud.onChange(() => {
-  const name = location.hash.replace(/^#\/?/, "").split("/")[0];
-  if (name === "account") account();
+  const [name, arg] = location.hash.replace(/^#\/?/, "").split("/");
+  const now = `${cloud.current().known}:${cloud.current().user?.id}`;
+  if (now !== who) { who = now; if (name !== "vilma") return route(); }
+  if (name === "account" || (name !== "vilma" && cloud.current().known && walled(name, arg))) account();
   else if (name === "") home();
   else setNav(name);
 });
 cloud.init();
 help.init();
+stats.init();
+
+// Light or dark: follows the device until the student picks one with the moon/sun button.
+const themeBtn = document.getElementById("theme");
+function showTheme() {
+  const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+  // Outlined sun and moon, so they don't look like the suns students earn.
+  themeBtn.innerHTML = dark
+    ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`
+    : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>`;
+  themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  themeBtn.title = dark ? "Light mode" : "Dark mode";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0D1922" : "#1C5D86";
+  return dark;
+}
+themeBtn.addEventListener("click", () => {
+  const next = showTheme() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem("elena-theme", next); } catch (e) { /* not saved: fine for this visit */ }
+  showTheme();
+});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", showTheme);
+showTheme();

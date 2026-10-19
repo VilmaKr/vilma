@@ -57,6 +57,8 @@ p{margin:0}
 .nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.88rem;padding:6px 10px;border-radius:99px;white-space:nowrap}
 .nav a:hover,.nav a.on{background:var(--surface);color:var(--ink)}
 .nav{display:flex;gap:2px;flex-wrap:wrap}
+.theme-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;font-size:1rem;line-height:1;padding:0}
+.theme-btn:hover{border-color:var(--lake)}
 @media (max-width:600px){
   .topbar-in{padding-block:8px}
   .nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -292,3 +294,13 @@ body:has(.sheet) .hp-fab,body:has(.sheet) .hp-hint{display:none}
 @keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
 .pop{animation:pop .35s ease-out}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* Vilma's teacher page (js/teacher.js, #/vilma) */
+.tp-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tp-table th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700}
+.tp-table th,.tp-table td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.tp-table td.n,.tp-table th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tp-table td small{display:block;color:var(--muted)}
+.tp-report{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tp-report:last-child{border-bottom:0}
+.tp-report .ctx{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
