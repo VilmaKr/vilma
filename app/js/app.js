@@ -3,6 +3,7 @@ import { elena, sun, SCENES } from "./art.js";
 import { RENDER, SCORED, esc, shuffle } from "./exercises.js";
 import * as store from "./store.js";
 import * as cloud from "./cloud.js";
+import * as help from "./help.js";
 import { TOWNS, COMING, LESSONS, lessonById, PLACEMENT } from "../content/course.js";
 
 const view = document.getElementById("view");
@@ -37,6 +38,9 @@ function setNav(route) {
   document.getElementById("sun-count").textContent = store.totalSuns();
   document.getElementById("account-link").textContent = cloud.current().user ? "Account ✓" : "Sign in";
 }
+const lessonName = (L) => `${L.town.en} · Lesson ${L.index + 1} · ${L.mk} (${L.en})`;
+// Small flag next to the progress bar: opens the help button's report form for this question.
+const FLAG = `<button type="button" class="hp-flag" data-report aria-label="Report a problem with this question"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 15V2M3 2h8l-1.5 3L11 8H3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Report</span></button>`;
 function talk(pose, mk, en) {
   return `<div class="talk"><div class="elena">${elena(pose)}</div><div class="bubble">${mk ? `<p class="mk">${esc(mk)}</p>` : ""}<p class="en">${esc(en)}</p></div></div>`;
 }
@@ -92,6 +96,7 @@ function lesson(id) {
   if (!L) return (location.hash = "#/");
   if (!unlocked(L)) return (location.hash = "#/");
   setNav("");
+  help.setPlace({ screen: "lesson", where: lessonName(L), lesson: L.id });
   view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="hero"><div class="scene-wrap">${SCENES[L.town.id]()}<div class="elena">${elena(L.intro.pose, { stage: false })}</div></div>
     <div class="tag"><span class="eyebrow">${esc(L.town.en)} · about ${L.minutes} min</span><b>${esc(L.mk)}</b><span class="fine">${esc(L.en)}</span></div></div>
     <div class="card">${talk(L.intro.pose, L.intro.mk, L.intro.en)}<p><b>Goal:</b> ${esc(L.goal)}</p>
@@ -108,7 +113,7 @@ function run(L, opts = {}) {
 
   const frame = () => {
     const total = queue.length + retries.length;
-    view.innerHTML = `<div class="lessonbar"><a class="btn ghost small" href="#/" aria-label="Leave the lesson">✕</a><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${pos}"><div class="fill" style="width:${Math.round((pos / total) * 100)}%"></div></div><span class="pill">${sun(true)} ${firstRight}</span></div>
+    view.innerHTML = `<div class="lessonbar"><a class="btn ghost small" href="#/" aria-label="Leave the lesson">✕</a><div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${pos}"><div class="fill" style="width:${Math.round((pos / total) * 100)}%"></div></div><span class="pill">${sun(true)} ${firstRight}</span>${FLAG}</div>
       <div id="step"></div><div id="sheet"></div>`;
   };
 
@@ -119,6 +124,9 @@ function run(L, opts = {}) {
     }
     frame();
     const cur = queue[pos];
+    const from = cur.lesson.town ? lessonName(cur.lesson) : "Word review";
+    help.setPlace({ screen: opts.queue ? "review" : "lesson", where: opts.queue ? `Review · ${from}` : from, lesson: cur.lesson.id, item: cur.i,
+      step: pos + 1, total: queue.length + retries.length, question: String(cur.step.q || cur.step.mk || cur.step.en || "").slice(0, 140) });
     const host = document.getElementById("step");
     const ctx = {
       story: (sid) => cur.lesson.stories[sid],
@@ -159,6 +167,7 @@ function run(L, opts = {}) {
   };
 
   const finish = () => {
+    help.setPlace(opts.queue ? { screen: "review", where: "Review · finished" } : { screen: "lesson", where: `${lessonName(L)} · finished`, lesson: L.id });
     const score = scoredTotal ? firstRight / scoredTotal : 1;
     if (opts.onFinish) return opts.onFinish(score, firstRight, scoredTotal);
     const suns = store.lessonResult(L.id, score);
@@ -296,8 +305,9 @@ function test() {
   const ask = () => {
     if (i >= PLACEMENT.length || miss >= 2) return done();
     const q = PLACEMENT[i];
+    help.setPlace({ screen: "test", where: "Level test", step: i + 1, total: PLACEMENT.length, question: q.q });
     const opts = shuffle(q.o.map((t, k) => ({ t, ok: k === 0 })));
-    view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="lessonbar"><a class="btn ghost small" href="#/" aria-label="Leave the test">✕</a><div class="track"><div class="fill" style="width:${Math.round((i / PLACEMENT.length) * 100)}%"></div></div><span class="pill">${i + 1} / ${PLACEMENT.length}</span></div>
+    view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="lessonbar"><a class="btn ghost small" href="#/" aria-label="Leave the test">✕</a><div class="track"><div class="fill" style="width:${Math.round((i / PLACEMENT.length) * 100)}%"></div></div><span class="pill">${i + 1} / ${PLACEMENT.length}</span>${FLAG}</div>
       <div class="qcard">${talk(i === 0 ? "wave" : "think", q.q, q.en)}<div class="opts ${q.o.some((o) => o.length > 22) ? "long" : ""}">${opts.map((o, k) => `<button type="button" class="opt" data-k="${k}">${esc(o.t)}</button>`).join("")}</div>
       <p class="fine">No pressure: if you don't know, pick any answer. Two mistakes end the test.</p></div></div>`;
     view.querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => {
@@ -325,6 +335,7 @@ function route() {
   const h = location.hash.replace(/^#\/?/, "");
   const [name, arg] = h.split("/");
   window.scrollTo(0, 0);
+  help.setPlace({ screen: ["lesson", "review", "notebook", "test", "account"].includes(name) ? name : "home" });
   if (name === "lesson" && arg) lesson(arg);
   else if (name === "review") review();
   else if (name === "notebook") notebook();
@@ -343,3 +354,4 @@ cloud.onChange(() => {
   else setNav(name);
 });
 cloud.init();
+help.init();

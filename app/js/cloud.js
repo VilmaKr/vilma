@@ -79,6 +79,13 @@ async function push() {
   return !error;
 }
 
+// A problem or question from the help button. Works with or without an account.
+export async function sendReport(report) {
+  if (!sb) return "You seem to be offline. Check your connection and try again.";
+  const { error } = await sb.from("reports").insert(report);
+  return error ? "We couldn't send your message right now. Please try again in a moment." : null;
+}
+
 const home = () => location.origin + location.pathname;
 
 export async function sendLink(email) {
