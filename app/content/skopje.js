@@ -30,7 +30,7 @@ export default [
       { t: "mc", pic: "🥐", q: "ПЕКАРА", en: "And here?", o: ["Bread and bureks", "Medicine", "Petrol", "Books"], why: "пекара = bakery. Try a бурек!" },
       { t: "type", q: "кафе", en: "Write ‘kafe’ (coffee) in Cyrillic.", a: ["кафе"], hint: "к · а · ф · е", why: "к = k, а = a, ф = f, е = e." },
       { t: "type", q: "Скопје", en: "Write ‘Skopje’ in Cyrillic.", a: ["скопје"], hint: "the ‘j’ is ј", why: "С-к-о-п-ј-е." },
-      { t: "type", q: "чај", en: "Write ‘chaj’ (tea) in Cyrillic.", a: ["чај"], hint: "ch = ч, y = ј", why: "ч-а-ј." },
+      { t: "type", q: "чај", en: "Write ‘chaj’ (tea) in Cyrillic.", a: ["чај"], hint: "ch = ч, j = ј", why: "ч-а-ј." },
     ],
   },
   {
@@ -38,7 +38,7 @@ export default [
     goal: "Greet people at every time of day, introduce yourself, and know when to say ти or вие.",
     intro: { pose: "joy", mk: "Добар ден, Скопје!", en: "My flat is in an old building in Debar Maalo. Let's say hello to the neighbours!" },
     stories: {
-      first: { title: "Нова соседка · A new neighbour", mk: "Елена е во Скопје. Таа е нова во зградата. На скалите е соседката Ружа.\n— Добар ден! Јас се викам Елена.\n— Добар ден, Елена! Мило ми е. Јас сум Ружа. Од каде си?\n— Јас сум од Лондон. А вие?\n— Јас сум од Скопје. Добредојде!", en: "Elena is in Skopje. She is new in the building. On the stairs is her neighbour Ruža.\n— Good afternoon! My name is Elena.\n— Good afternoon, Elena! Nice to meet you. I'm Ruža. Where are you from?\n— I'm from London. And you?\n— I'm from Skopje. Welcome!" },
+      first: { title: "Нова соседка · A new neighbour", mk: "Елена е во Скопје. Таа е нова во зградата. На скалите е соседката Јана.\n— Добар ден! Јас се викам Елена.\n— Добар ден, Елена! Мило ми е. Јас сум Јана. Од каде си?\n— Јас сум од Лондон. А вие?\n— Јас сум од Скопје. Добредојде!", en: "Elena is in Skopje. She is new in the building. On the stairs is her neighbour Jana.\n— Good afternoon! My name is Elena.\n— Good afternoon, Elena! Nice to meet you. I'm Jana. Where are you from?\n— I'm from London. And you?\n— I'm from Skopje. Welcome!" },
     },
     steps: [
       { t: "learn", pic: "👋", mk: "Здраво!", en: "Hello! / Hi!", ex: ["Здраво, Марко!", "Hi, Marko!"], note: "Здраво works with everyone, any time of day." },
@@ -48,7 +48,7 @@ export default [
       { t: "learn", pic: "🌙", mk: "Добра ноќ!", en: "Good night! (going to bed)", ex: ["Добра ноќ, слатки соништа!", "Good night, sweet dreams!"] },
       { t: "match", q: "Поврзи го поздравот со часот.", en: "Match each greeting to the time.", p: [["Добро утро!", "08:00"], ["Добар ден!", "13:00"], ["Добра вечер!", "19:00"], ["Добра ноќ!", "23:30"]] },
       { t: "learn", pic: "🚪", mk: "Пријатно!", en: "Goodbye! (when you leave a place) · also: Enjoy your meal!", ex: ["Благодарам, пријатно!", "Thank you, goodbye!"] },
-      { t: "learn", pic: "🙏", mk: "Благодарам! · Фала!", en: "Thank you! (Фала is more casual)", ex: ["Фала, Ана!", "Thanks, Ana!"] },
+      { t: "learn", pic: "🙏", mk: "Благодарам! · Фала!", en: "Thank you! (Фала is more casual)", ex: ["Фала, Сара!", "Thanks, Sara!"] },
       { t: "learn", pic: "🤲", mk: "Молам", en: "Please · You're welcome", ex: ["— Благодарам! — Молам.", "— Thank you! — You're welcome."] },
       { t: "learn", pic: "👀", mk: "Се гледаме!", en: "See you!", ex: ["Чао, се гледаме утре!", "Bye, see you tomorrow!"] },
       { t: "mc", q: "Часот е 8 наутро. Елена го гледа соседот. Што вели?", en: "It's 8 a.m. Elena sees her neighbour. What does she say?", o: ["Добро утро!", "Добра ноќ!", "Добра вечер!", "Пријатно!"], why: "Добро утро = Good morning." },
@@ -60,9 +60,9 @@ export default [
       { t: "learn", pic: "🤝", mk: "Мило ми е!", en: "Nice to meet you!", ex: ["Јас сум Елена. Мило ми е!", "I'm Elena. Nice to meet you!"] },
       { t: "learn", pic: "🗺️", mk: "Од каде си?", en: "Where are you from? · Јас сум од… = I'm from…", ex: ["Јас сум од Лондон.", "I'm from London."] },
       { t: "story", id: "first", pic: "🏢" },
-      { t: "tf", s: "first", q: "Ружа е од Скопје.", en: "Ruža is from Skopje.", a: true, why: "„Јас сум од Скопје.“" },
+      { t: "tf", s: "first", q: "Јана е од Скопје.", en: "Jana is from Skopje.", a: true, why: "„Јас сум од Скопје.“" },
       { t: "tf", s: "first", q: "Елена е од Охрид.", en: "Elena is from Ohrid.", a: false, why: "„Јас сум од Лондон.“" },
-      { t: "mc", s: "first", q: "Зошто Елена вели „А вие?“ а не „А ти?“", en: "Why does Elena say ‘А вие?’ and not ‘А ти?’", o: ["Ружа is an older neighbour she has just met.", "Ruža is a child.", "Elena is talking to two people.", "It's evening."], why: "Polite вие for an adult you don't know yet." },
+      { t: "mc", s: "first", q: "Зошто Елена вели „А вие?“ а не „А ти?“", en: "Why does Elena say ‘А вие?’ and not ‘А ти?’", o: ["Jana is an older neighbour she has just met.", "Jana is a child.", "Elena is talking to two people.", "It's evening."], why: "Polite вие for an adult you don't know yet." },
       { t: "order", en: "Good afternoon, my name is Elena.", w: ["Добар", "ден,", "јас", "се", "викам", "Елена."], alt: ["Добар ден, се викам Елена."] },
       { t: "order", en: "I'm from London. Nice to meet you!", w: ["Јас", "сум", "од", "Лондон.", "Мило", "ми", "е!"] },
       { t: "dialogue", q: "Во пекарата", en: "At the bakery. Choose what Elena says.", who: "Продавачка", lines: [
@@ -95,7 +95,7 @@ export default [
       { t: "learn", pic: "😴", mk: "изморен · изморена", en: "tired", ex: ["Изморен сум.", "I'm tired. (a man)"] },
       { t: "learn", pic: "🍽️", mk: "гладен · гладна", en: "hungry", ex: ["Гладна сум!", "I'm hungry! (a woman)"] },
       { t: "learn", pic: "💧", mk: "жеден · жедна", en: "thirsty", ex: ["Жеден ли си?", "Are you thirsty?"] },
-      { t: "learn", pic: "🤒", mk: "болен · болна", en: "ill, sick", ex: ["Ана е болна денес.", "Ana is ill today."] },
+      { t: "learn", pic: "🤒", mk: "болен · болна", en: "ill, sick", ex: ["Сара е болна денес.", "Sara is ill today."] },
       { t: "mc", pic: "😴", q: "Елена спа само три часа. Таа е…", en: "Elena only slept three hours. She is…", o: ["изморена", "изморен", "гладна", "среќна"], why: "Elena is a woman, so the -а form: изморена." },
       { t: "mc", pic: "🍕", q: "Марко сака пица. Веднаш! Тој е…", en: "Marko wants pizza. Right now! He is…", o: ["гладен", "гладна", "жедна", "болна"], why: "Marko is a man: гладен." },
       { t: "mc", q: "Како вели жена „I am tired“?", en: "How does a woman say ‘I am tired’?", o: ["Изморена сум.", "Изморен сум.", "Изморена си.", "Изморена е."], why: "сум for ‘I am’, and the feminine ending -а." },
