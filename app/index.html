@@ -6,7 +6,14 @@
   <title>Elena · Learn Macedonian</title>
   <meta name="description" content="Learn Macedonian with Elena: a journey through Skopje, Ohrid and Bitola, with lessons, stories and reviews that come back just before you forget.">
   <meta name="theme-color" content="#1C5D86">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='6' fill='%23F2B705'/%3E%3C/svg%3E">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Elena">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
@@ -27,6 +34,7 @@
         <a href="#/test" data-r="test">Level test</a>
         <a href="#/account" data-r="account" id="account-link">Sign in</a>
       </nav>
+      <button type="button" class="get-app" id="get-app" hidden></button>
       <button type="button" class="theme-btn" id="theme" aria-label="Switch to dark mode"></button>
       <span class="pill" title="Suns earned"><span aria-hidden="true">☀</span> <span id="sun-count">0</span></span>
     </div>

@@ -304,3 +304,33 @@ body:has(.sheet) .hp-fab,body:has(.sheet) .hp-hint{display:none}
 .tp-report{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tp-report:last-child{border-bottom:0}
 .tp-report .ctx{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+
+/* "Get the app" (js/install.js): top-bar button, journey card, steps window, party */
+.get-app{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 9px;border-radius:99px;border:1.5px solid var(--sun);background:var(--sun-soft);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.get-app[hidden]{display:none}
+.get-app svg{width:18px;height:18px;color:var(--lake);animation:wiggle 4s ease-in-out 1s infinite}
+.get-app:hover{border-color:var(--lake)}
+@media (max-width:360px){.get-app span{display:none}.get-app{padding:0 8px}}
+@keyframes wiggle{0%,86%,100%{transform:none}89%{transform:rotate(-14deg)}92%{transform:rotate(12deg)}95%{transform:rotate(-8deg)}98%{transform:rotate(4deg)}}
+.ins-ic{width:20px;height:20px;vertical-align:-4px;color:var(--lake);flex:none}
+.btn.primary .ins-ic{color:inherit}
+.ins-panel{position:fixed;z-index:50;inset:0;margin:auto;height:fit-content;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 40px);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;animation:pop .2s ease-out}
+@media (max-width:560px){.ins-panel{top:auto;margin:0;width:auto;max-height:90dvh;border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);animation:rise .2s ease-out}}
+.ins-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ins-steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.ins-n{width:30px;height:30px;border-radius:50%;background:var(--lake);color:var(--on-lake);font-weight:700;display:grid;place-items:center}
+.ins-phone{position:relative;justify-self:center;width:132px;height:200px;border-radius:24px;border:4px solid var(--ink);background:linear-gradient(160deg,#BFDDF0,#F7E3A8);padding:22px 12px}
+.ins-phone::before{content:"";position:absolute;top:7px;left:50%;width:34px;height:6px;margin-left:-17px;border-radius:9px;background:var(--ink)}
+.ins-screen{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ins-screen i,.ins-me{display:block;aspect-ratio:1;width:100%;border-radius:9px}
+.ins-screen i{background:rgba(255,255,255,.55)}
+.ins-me{box-shadow:0 0 0 2px #fff,0 4px 10px rgba(0,0,0,.25);animation:land 3s ease-in-out infinite}
+@keyframes land{0%,8%{transform:translateY(-70px) scale(.4);opacity:0}30%{transform:translateY(4px) scale(1.15);opacity:1}38%{transform:scale(.94)}46%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.ins-spark{position:absolute;color:var(--sun);font-size:1.1rem;animation:twinkle 3s ease-in-out infinite;opacity:0}
+.ins-spark.s1{right:-14px;top:42px}.ins-spark.s2{left:-12px;top:70px;animation-delay:.15s}
+@keyframes twinkle{0%,28%{opacity:0;transform:scale(.3)}40%{opacity:1;transform:scale(1.2) rotate(20deg)}60%,100%{opacity:0;transform:scale(.6)}}
+.ins-party{position:relative;justify-self:center;width:180px;height:190px;display:grid;place-items:center}
+.ins-party .elena svg{width:130px;position:relative}
+.ins-burst{position:absolute;inset:0}
+.ins-sun{position:absolute;left:50%;top:45%;color:var(--sun);font-size:1.3rem;opacity:0;animation:burst 1.4s ease-out var(--d) both}
+@keyframes burst{0%{transform:translate(-50%,-50%) rotate(var(--a)) translateY(0) scale(.4);opacity:1}100%{transform:translate(-50%,-50%) rotate(var(--a)) translateY(-95px) scale(1);opacity:0}}

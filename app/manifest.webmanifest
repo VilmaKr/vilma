@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Elena · Learn Macedonian",
+  "short_name": "Elena",
+  "description": "Learn Macedonian with Elena: a journey through Skopje, Ohrid and Bitola.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EDF2F5",
+  "theme_color": "#1C5D86",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

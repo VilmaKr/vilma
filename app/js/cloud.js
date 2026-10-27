@@ -107,6 +107,15 @@ export async function sendLink(email) {
   return "We couldn't send the e-mail right now. Please try again later.";
 }
 
+// The code printed in the same e-mail. On an iPhone, the app on the home screen doesn't share the browser's
+// session, so the link would sign the student in to Safari instead: the code signs them in where they are.
+export async function verifyCode(email, token) {
+  const { error } = await sb.auth.verifyOtp({ email, token, type: "email" });
+  if (!error) return null;
+  if (error.status === 429 || /rate limit/i.test(error.message)) return "Too many tries just now. Please wait a few minutes and try again.";
+  return "This code doesn't work: it may be mistyped, already used or more than an hour old. Check it, or ask for a new e-mail.";
+}
+
 export function google() {
   return sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: home() } });
 }

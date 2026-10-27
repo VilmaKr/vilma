@@ -6,6 +6,7 @@ import * as store from "./store.js";
 import * as cloud from "./cloud.js";
 import * as help from "./help.js";
 import * as stats from "./analytics.js";
+import * as install from "./install.js";
 import { TOWNS, COMING, LESSONS, lessonById, PLACEMENT } from "../content/course.js";
 
 const view = document.getElementById("view");
@@ -89,10 +90,12 @@ function home() {
     ${!fresh ? `<div class="card review-card"><div class="elena">${elena(due ? "think" : "joy")}</div><div><h3>${due ? `${due} thing${due > 1 ? "s" : ""} to review today` : "Nothing to review today"}</h3>
       <p class="fine">${due ? "Words and questions come back just before you'd forget them: after 1 day, then 2, 4, 7, 15 and 30." : nextIn ? `Next review in ${nextIn} day${nextIn > 1 ? "s" : ""}.` : "Finish a lesson and its words will come back here tomorrow."}</p></div>
       ${due ? `<a class="btn primary" href="#/review">Review</a>` : ""}</div>` : ""}
+    ${install.card(talk)}
     ${TOWNS.map((t, ti) => townBlock(t, ti)).join("")}
     ${COMING.map((c) => `<div class="card town locked"><div class="town-head"><div class="thumb">${SCENES[c.id] ? SCENES[c.id]() : ""}</div><div><p class="eyebrow">Coming soon</p><h2>${esc(c.mk)} · ${esc(c.en)}</h2><p class="muted">${esc(c.line.en)}</p></div></div></div>`).join("")}
     <p class="fine">${savedLine()}</p>
   </div>`;
+  install.wire(view);
 }
 function townBlock(t, ti) {
   const st = store.get();
@@ -294,8 +297,24 @@ function account() {
   }
   if (sentTo) {
     view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${talk("joy", "Провери ја поштата!", `Check your inbox! We sent a sign-in link to ${sentTo}. Open it on the device where you want to learn. Nothing there after a minute? Look in your spam folder.`)}
+      <form class="stack" id="code-form" novalidate>
+        <label for="code"><b>Or type the code from the e-mail</b> <span class="fine">· или внеси го кодот</span></label>
+        <input class="search" id="code" type="text" autocomplete="one-time-code" inputmode="numeric" maxlength="10" placeholder="123456">
+        <button type="submit" class="btn primary wide">Sign in</button>
+        <p class="fine" id="code-msg" role="status">Handy if you use Elena as an app on your phone: the link opens in your browser, the code works right here.</p>
+      </form>
       <div class="row"><button type="button" class="btn" id="again">Use another e-mail</button><a class="btn ghost" href="#/">Back to the journey</a></div></div></div>`;
     document.getElementById("again").addEventListener("click", () => { sentTo = null; account(); });
+    document.getElementById("code-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const code = document.getElementById("code").value.replace(/\D/g, ""), msg = document.getElementById("code-msg"), btn = e.target.querySelector("button");
+      if (code.length < 6) { msg.textContent = "Please type the whole code from the e-mail."; return; }
+      btn.disabled = true; msg.textContent = "Checking…";
+      const fail = await cloud.verifyCode(sentTo, code);
+      btn.disabled = false;
+      if (fail) { msg.textContent = fail; return; }
+      sentTo = null; // signed in: the account screen is drawn again by cloud.onChange
+    });
     return;
   }
   const typed = document.getElementById("mail")?.value || "";
@@ -402,9 +421,12 @@ cloud.onChange(() => {
   else if (name === "") home();
   else setNav(name);
 });
+// The install card appears once the browser says it can install, and changes after a tap.
+install.onChange(() => { if (!location.hash.replace(/^#\/?/, "") && !walled("")) home(); });
 cloud.init();
 help.init();
 stats.init();
+install.init();
 
 // Light or dark: follows the device until the student picks one with the moon/sun button.
 const themeBtn = document.getElementById("theme");
