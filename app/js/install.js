@@ -30,6 +30,7 @@ export function init() {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   const b = document.getElementById("get-app");
   b.innerHTML = `${PHONE_IC}<span>${t("Get the app")}</span>`;
+  b.title = t("Get the app"); // shown on hover when a narrow window leaves only the icon
   b.addEventListener("click", () => go("top"));
   showTop();
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; showTop(); });
