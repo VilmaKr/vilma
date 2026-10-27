@@ -1,48 +1,31 @@
-# Astro Starter Kit: Basics
+# Site vitrine — macedonianwithvilma.com
 
-```sh
-npm create astro@latest -- --template basics
+Le site qui présente les cours de Vilma, en 4 langues (anglais, français, italien, macédonien). Fait avec [Astro](https://astro.build), publié chez Cloudflare (voir `../site-hosting`).
+
+## Où sont les choses
+
+- `src/locales/en.json`, `fr.json`, `it.json`, `mk.json` : tous les textes du site, une langue par fichier, avec les mêmes clés.
+- `src/pages/[lang]/index.astro` : la page d'accueil (chat de Vilma, cours, app Elena, réservation).
+- `src/pages/[lang]/privacy.astro` : la page Confidentialité.
+- `src/pages/index.astro` : l'adresse `/`, qui envoie chaque visiteur vers sa langue (celle choisie avec le drapeau, sinon celle du téléphone, sinon l'anglais).
+- `src/components/` : morceaux de page (en-tête, bouton des langues, chat, pied de page).
+- `src/assets/` : la photo de Vilma et les captures de l'app Elena (une par langue de l'app).
+- `src/scripts/analytics.ts` : statistiques de visite PostHog, sans cookies (même projet que l'app).
+
+## Voir le site sur l'ordinateur
+
+```bash
+npm install
+npm run dev
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+## Publier
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+npm run build
+cd ../site-hosting
+npm install
+npx cf deploy
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Il faut être connecté à Cloudflare (`cf auth login`).

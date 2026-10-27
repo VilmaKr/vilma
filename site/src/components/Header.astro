@@ -1,0 +1,91 @@
+---
+import LanguageMenu from "./LanguageMenu.astro";
+import SunLogo from "./SunLogo.astro";
+import { texts, type Language } from "../i18n";
+
+interface Props {
+  lang: Language;
+  page?: string;
+}
+const { lang, page = "" } = Astro.props;
+const t = texts(lang);
+const home = `/${lang}/`;
+---
+
+<header class="header">
+  <div class="wrap bar">
+    <a class="brand" href={home}>
+      <SunLogo size={34} />
+      <span>Macedonian with Vilma</span>
+    </a>
+    <div class="right">
+      <nav aria-label="Main">
+        <a href={`${home}#lessons`}>{t.nav.lessons}</a>
+        <a href={`${home}#elena`}>{t.nav.app}</a>
+        <a href={`${home}#book`}>{t.nav.contact}</a>
+      </nav>
+      <LanguageMenu lang={lang} page={page} />
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 72px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 22px;
+    min-width: 0;
+  }
+  .brand span {
+    white-space: nowrap;
+  }
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  nav {
+    display: flex;
+    gap: 24px;
+    font-size: 15px;
+  }
+  nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--red-text);
+  }
+  /* On a phone the page links are just below; only the name and the language button stay. */
+  @media (max-width: 820px) {
+    nav {
+      display: none;
+    }
+  }
+  @media (max-width: 420px) {
+    .brand {
+      font-size: 17px;
+      gap: 8px;
+    }
+    .brand :global(svg) {
+      width: 28px;
+      height: 28px;
+    }
+  }
+</style>

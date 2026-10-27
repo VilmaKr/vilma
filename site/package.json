@@ -1,20 +1,19 @@
 {
-  "name": "@example/basics",
+  "name": "macedonianwithvilma-site",
   "type": "module",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "astro build && cf deploy",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.0",
-    "@astrojs/partytown": "^2.1.4",
-    "@tailwindcss/vite": "^4.1.8",
-    "astro": "^5.8.1",
-    "sharp": "^0.33.2",
-    "tailwindcss": "^4.1.8"
+    "@fontsource-variable/golos-text": "^5.3.0",
+    "@fontsource-variable/literata": "^5.3.0",
+    "astro": "^7.4.2",
+    "sharp": "^0.35.5"
   }
 }

@@ -1,89 +1,55 @@
 ---
 import "../styles/global.css";
-import LanguagePicker from "../components/LanguagePicker.astro";
-import Navigation from "../components/Navigation.astro";
+import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { LANGUAGES, type Language } from "../i18n";
 
 interface Props {
+  lang: Language;
   title: string;
-  description?: string;
+  description: string;
+  // The page after the language, e.g. "" for the home page or "privacy/".
+  page?: string;
 }
-
-const { title, description } = Astro.props;
+const { lang, title, description, page = "" } = Astro.props;
+const site = Astro.site!;
+const url = (code: string) => new URL(`/${code}/${page}`, site).href;
 ---
 
 <!doctype html>
-<html lang={Astro.currentLocale}>
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url(lang)} />
+    {LANGUAGES.map((l) => <link rel="alternate" hreflang={l.code} href={url(l.code)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(page ? `/en/${page}` : "/", site).href} />
 
-    <!-- Favicons - Enhanced for Google Search Results -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#D20000" />
+    <meta name="theme-color" content="#C40000" />
 
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
-    <meta
-      name="keywords"
-      content="macedonian teacher, professeur macédonien, македонски наставник"
-    />
-
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Macedonian with Vilma" />
     <meta property="og:title" content={title} />
-    {description && <meta property="og:description" content={description} />}
-    <meta property="og:image" content="/logo.png" />
-    <meta property="og:url" content={Astro.url.href} />
-    <meta property="og:site_name" content="Vilma - Macedonian Teacher" />
-
-    <!-- Twitter -->
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(lang)} />
+    <meta property="og:image" content={new URL("/logo.png", site).href} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    {description && <meta name="twitter:description" content={description} />}
-    <meta name="twitter:image" content="/logo.png" />
-
-    <!-- Additional SEO meta tags -->
-    <meta name="robots" content="index, follow" />
-    <meta name="googlebot" content="index, follow" />
-    <link rel="canonical" href={Astro.url.href} />
-
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LXBSMK5VZM"
-    ></script>
-    <script
-      id="Cookiebot"
-      src="https://consent.cookiebot.com/uc.js"
-      data-cbid="216d829b-93a5-4502-956b-e36e9014ad0d"
-      type="text/javascript"
-      async></script>
-    <script type="text/partytown">
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-LXBSMK5VZM");
-    </script>
   </head>
-  <body class="min-h-screen bg-gray-50">
-    <header class="bg-white shadow-sm">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center py-4">
-          <Navigation />
-          <LanguagePicker />
-        </div>
-      </div>
-    </header>
+  <body>
+    <Header lang={lang} page={page} />
     <main>
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
+    <script>
+      import "../scripts/analytics";
+    </script>
   </body>
 </html>

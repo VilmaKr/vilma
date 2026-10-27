@@ -1,39 +1,31 @@
+// The site's four languages and their texts (src/locales/*.json, one file per language, same keys).
 import en from "./locales/en.json";
 import fr from "./locales/fr.json";
+import it from "./locales/it.json";
 import mk from "./locales/mk.json";
 
-const translations = {
-  en,
-  fr,
-  mk,
-} as const; // Use 'as const' for stricter typing
+export type Texts = typeof en;
+const TEXTS: Record<Language, Texts> = { en, fr, it, mk };
 
-export type Language = keyof typeof translations;
+// Same order everywhere: the language menu, the links Google reads, the page addresses.
+export const LANGUAGES = [
+  { code: "en", name: "English" },
+  { code: "fr", name: "Français" },
+  { code: "it", name: "Italiano" },
+  { code: "mk", name: "Македонски" },
+] as const;
+export type Language = (typeof LANGUAGES)[number]["code"];
+export const DEFAULT_LANGUAGE: Language = "en";
 
-// Helper type to flatten keys with dot notation
-type FlattenKeys<T, Prefix extends string = ""> = {
-  [K in keyof T]: T[K] extends string
-    ? `${Prefix}${K & string}`
-    : FlattenKeys<T[K], `${Prefix}${K & string}.`>;
-}[keyof T];
-
-export type TranslationKey = FlattenKeys<typeof en>; // Generate flattened keys like "home.title"
-
-const defaultLang: Language = "en"; // Set your default language here
-
-// Helper function to get nested values using dot notation
-function getNestedValue(obj: any, path: string): string | undefined {
-  return path.split(".").reduce((acc, part) => acc && acc[part], obj);
+export function isLanguage(value: unknown): value is Language {
+  return LANGUAGES.some((l) => l.code === value);
 }
 
-export function useTranslations(lang: Language | undefined) {
-  const currentLang = lang && lang in translations ? lang : defaultLang;
-  const currentTranslations = translations[currentLang];
-  const defaultTranslations = translations[defaultLang];
-
-  return function t(key: TranslationKey): string {
-    const currentVal = getNestedValue(currentTranslations, key);
-    const defaultVal = getNestedValue(defaultTranslations, key);
-    return currentVal ?? defaultVal ?? key; // Use nullish coalescing
-  };
+export function texts(lang: string | undefined): Texts {
+  return TEXTS[isLanguage(lang) ? lang : DEFAULT_LANGUAGE];
 }
+
+// Links shared by every page.
+export const BOOKING_URL = "https://calendar.app.google/LhZg3MrzVNYJ36v66";
+export const APP_URL = "https://app.macedonianwithvilma.com";
+export const CONTACT_EMAIL = "krstevska.vilma95@gmail.com";

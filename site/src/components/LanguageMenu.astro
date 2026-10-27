@@ -1,0 +1,156 @@
+---
+// The round flag button and its little menu, like in the Elena app. Each language is a real link to the
+// same page in that language; the choice is remembered so "/" opens in it next time (src/pages/index.astro).
+import Flag from "./Flag.astro";
+import { LANGUAGES, texts, type Language } from "../i18n";
+
+interface Props {
+  lang: Language;
+  // The page after the language, e.g. "" for the home page or "privacy/".
+  page?: string;
+}
+const { lang, page = "" } = Astro.props;
+const t = texts(lang);
+const current = LANGUAGES.find((l) => l.code === lang)!;
+---
+
+<div class="lang" data-lang-menu>
+  <button
+    type="button"
+    class="lang-btn"
+    aria-haspopup="true"
+    aria-expanded="false"
+    aria-controls="lang-list"
+    aria-label={`${t.nav.language}: ${current.name}`}
+    title={t.nav.language}
+  >
+    <Flag lang={lang} size={26} />
+  </button>
+  <ul class="lang-list" id="lang-list" aria-label={t.nav.chooseLanguage} hidden>
+    {
+      LANGUAGES.map((l) => (
+        <li>
+          <a
+            href={`/${l.code}/${page}`}
+            hreflang={l.code}
+            lang={l.code}
+            data-lang={l.code}
+            aria-current={l.code === lang ? "true" : undefined}
+          >
+            <Flag lang={l.code} size={24} />
+            <span class="name">{l.name}</span>
+            {l.code === lang && (
+              <svg class="check" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12l5 5 9-10" />
+              </svg>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .lang {
+    position: relative;
+  }
+  .lang-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-2);
+    background: var(--white);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    cursor: pointer;
+  }
+  .lang-btn:hover,
+  .lang-btn[aria-expanded="true"] {
+    border-color: var(--ink);
+  }
+  .lang-list {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 30;
+    width: 220px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(31, 26, 23, 0.18);
+    display: grid;
+    gap: 2px;
+  }
+  .lang-list[hidden] {
+    display: none;
+  }
+  .lang-list a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    padding: 0 12px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+  }
+  .lang-list a:hover,
+  .lang-list a:focus-visible,
+  .lang-list a[aria-current] {
+    background: var(--sun-soft);
+  }
+  .name {
+    flex: 1;
+  }
+  .check {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+</style>
+
+<script>
+  import { track } from "../scripts/analytics";
+
+  for (const box of document.querySelectorAll<HTMLElement>("[data-lang-menu]")) {
+    const btn = box.querySelector<HTMLButtonElement>(".lang-btn")!;
+    const list = box.querySelector<HTMLUListElement>(".lang-list")!;
+    // With the keyboard, the focus goes into the list; with a finger or a mouse it stays put.
+    const show = (open: boolean, keys = false) => {
+      list.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      if (open && keys) list.querySelector<HTMLAnchorElement>("[aria-current]")?.focus();
+    };
+    btn.addEventListener("click", (e) => show(list.hidden, e.detail === 0));
+    document.addEventListener("click", (e) => {
+      if (!list.hidden && !box.contains(e.target as Node)) show(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !list.hidden) {
+        show(false);
+        btn.focus();
+      }
+    });
+    list.addEventListener("click", (e) => {
+      const lang = (e.target as HTMLElement).closest<HTMLAnchorElement>("[data-lang]")?.dataset.lang;
+      if (!lang) return;
+      try {
+        localStorage.setItem("site-lang", lang);
+      } catch {
+        // Storage blocked: the choice only lasts for this visit.
+      }
+      track("language_changed", { to: lang });
+    });
+  }
+</script>

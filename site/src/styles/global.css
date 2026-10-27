@@ -1,15 +1,141 @@
-@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
+/* Fonts are served by the site itself (no call to Google). Both have Cyrillic letters for Macedonian;
+   Golos Text is also the Elena app's font. */
+@import "@fontsource-variable/golos-text";
+@import "@fontsource-variable/literata";
 
-@import "tailwindcss";
+:root {
+  --red: #c40000;
+  --red-text: #a30000;
+  --red-dark: #6e0000;
+  --sun: #ffd400;
+  --sun-soft: #fff6d6;
+  --ink: #1f1a17;
+  --ink-2: #3d3530;
+  --muted: #4a413b;
+  --muted-2: #5e544d;
+  --paper: #fffdf8;
+  --white: #ffffff;
+  --line: #efe7da;
+  --line-2: #e4dacb;
+  --font-body: "Golos Text Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-title: "Literata Variable", Georgia, serif;
+  --wrap: 1160px;
+}
 
-@theme {
-  --color-mk-red: #d20000;
-  --color-mk-yellow: #ffe600;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-  --color-primary: var(--color-mk-red);
-  --color-secondary: var(--color-mk-yellow);
+html {
+  scroll-behavior: smooth;
+}
 
-  --font-lexend: "Lexend", system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --default-font-family: var(--font-lexend);
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--red-text);
+}
+a:hover {
+  color: var(--red-dark);
+}
+
+button {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--red-text);
+}
+
+/* Buttons that are links. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 24px;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.3;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn-red {
+  background: var(--red);
+  color: var(--white);
+}
+.btn-red:hover {
+  background: var(--red-text);
+  color: var(--white);
+}
+.btn-outline {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-weight: 500;
+}
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn {
+    transition: none;
+  }
 }

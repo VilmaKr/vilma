@@ -1,23 +1,15 @@
 import { defineConfig } from "astro/config";
-import tailwindcss from "@tailwindcss/vite";
-import partytown from "@astrojs/partytown";
 
 export default defineConfig({
   site: "https://macedonianwithvilma.com",
-  integrations: [partytown()],
-  vite: {
-    plugins: [tailwindcss()],
-    resolve: {
-      alias: {
-        "@": "/src",
-      },
-    },
-  },
+  trailingSlash: "always",
   i18n: {
     defaultLocale: "en",
-    locales: ["en", "fr", "mk"],
+    // Same order as the language menu.
+    locales: ["en", "fr", "it", "mk"],
     routing: {
       prefixDefaultLocale: true,
+      // "/" picks the visitor's language itself (src/pages/index.astro).
       redirectToDefaultLocale: false,
     },
   },

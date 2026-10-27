@@ -1,44 +1,94 @@
 {
-  "404": {
-    "title": "404 - Page Not Found",
-    "description": "The page you are looking for does not exist."
+  "meta": {
+    "title": "Learn Macedonian with Vilma | Online lessons",
+    "description": "Personal online Macedonian lessons with Vilma: real conversation from the first lesson, for your family, your travels or the love of the language. Your first lesson is free."
   },
   "nav": {
-    "home": "Home",
-    "contact": "Contact"
-  },
-  "home": {
-    "title": "Learn Macedonian with Vilma | Your Friendly Tutor",
-    "description": "Learn Macedonian effectively with Vilma, your friendly and experienced tutor. Personalized lessons focusing on practical conversation and cultural connection."
+    "lessons": "My lessons",
+    "app": "Elena app",
+    "contact": "Contact",
+    "language": "Language",
+    "chooseLanguage": "Choose your language"
   },
   "hero": {
-    "title": "Learn Macedonian with Vilma",
-    "subtitle": "Your friendly, experienced tutor for mastering practical conversation, connecting with your heritage, and understanding Macedonian culture.",
-    "cta": "Book a free lesson with me"
+    "eyebrow": "Macedonian teacher · online lessons",
+    "title": "Speak Macedonian. For real.",
+    "subtitle": "Personal lessons to hold a real conversation, reconnect with your roots and understand Macedonian culture. Say hello to me in the chat — it takes 30 seconds.",
+    "cta": "Book a free first lesson",
+    "appCta": "Try the free app",
+    "photoAlt": "Vilma, Macedonian teacher"
   },
-  "booking": {
-    "title": "Ready to Start Learning?",
-    "description": "Book a free consultation call to discuss your goals and find the perfect learning plan for you.",
-    "cta": "Book Free Consultation",
-    "flexibility": {
-      "title": "Flexibility",
-      "description": "Classes scheduled at your convenience"
-    }
+  "chat": {
+    "name": "Vilma",
+    "role": "Your Macedonian teacher",
+    "hello": "<b>Здраво!</b> (Zdravo!) That's “hello” in Macedonian. I'm Vilma.",
+    "ask": "What brings you to Macedonian?",
+    "reasons": [
+      { "label": "My family", "reply": "Then we'll start with the Macedonian you hear at home — so next time, you answer back." },
+      { "label": "A trip", "reply": "Lovely! We'll practise cafés, markets and meeting people, so you arrive ready to chat." },
+      { "label": "I live there", "reply": "Then let's make daily life easier: neighbours, shops and small talk." },
+      { "label": "Just curious", "reply": "The best reason! A new alphabet, surprising grammar and great stories await." }
+    ],
+    "yourTurn": "Your turn: how do you say <b>hello</b>?",
+    "hellos": [
+      { "label": "Здраво!", "right": true, "reply": "Браво! You just spoke Macedonian." },
+      { "label": "Благодарам", "right": false, "reply": "Close! Благодарам means “thank you” — also very useful. Hello is Здраво." },
+      { "label": "Ајде!", "right": false, "reply": "Ha! Ајде means “come on, let's go!”. Hello is Здраво." }
+    ],
+    "keepTalking": "Shall we keep talking in a free first lesson?",
+    "book": "Yes, book my free lesson",
+    "restart": "Start again"
   },
   "teaching": {
-    "title": "My Teaching Philosophy",
-    "description": "Learn Macedonian effectively with a friendly, experienced tutor dedicated to your success. My approach focuses on:",
-    "personalized": {
-      "title": "Personalized Lessons",
-      "description": "Lessons fully adapted to your pace, level, and personal goals – whether you're connecting with your family heritage, preparing for a trip, or aiming for fluency."
-    },
-    "conversation": {
-      "title": "Conversation Focus",
-      "description": "Master practical, everyday conversation for travel or living in Macedonia. We'll build your confidence through engaging dialogue, supported by clear explanations of grammar essentials."
-    },
-    "flexibility": {
-      "title": "Flexibility",
-      "description": "Classes scheduled at your convenience"
-    }
+    "title": "How I teach",
+    "intro": "Every student comes with their own story. I build the lessons around yours.",
+    "items": [
+      { "title": "Lessons made for you", "text": "Your pace, your level, your goals: reconnecting with family, preparing a trip or becoming fluent." },
+      { "title": "Conversation first", "text": "We talk from the very first lesson. Grammar comes at the right moment, explained simply." },
+      { "title": "Around your schedule", "text": "Online video lessons, planned when it suits you, wherever you live." }
+    ]
+  },
+  "elena": {
+    "eyebrow": "Between two lessons",
+    "title": "Travel through Macedonia with Elena",
+    "text": "A free app to practise at your own pace: Skopje, Ohrid and Bitola in short lessons, with reviews that come back at the right time.",
+    "cta": "Open the Elena app",
+    "alt": "The Elena app: Elena arrives in Skopje, the first town of the journey."
+  },
+  "steps": {
+    "title": "How it starts",
+    "step": "Step",
+    "items": [
+      { "title": "A free first chat", "text": "We get to know each other and you tell me about your project." },
+      { "title": "A plan for you", "text": "I prepare a path that fits your level and your goals." },
+      { "title": "Regular lessons", "text": "Online lessons, and the Elena app to practise in between." }
+    ]
+  },
+  "book": {
+    "title": "Ready to say “Здраво”?",
+    "text": "Book a free first lesson to talk about your goals.",
+    "cta": "Pick a time"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "contact": "Contact"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "How macedonianwithvilma.com handles your data: no ads, no cookies, visit statistics without cookies.",
+    "intro": "This website presents Vilma's Macedonian lessons. It has no ads, no cookies and no cookie banner.",
+    "sections": [
+      { "title": "Who is responsible", "text": "Vilma Krstevska, Macedonian teacher. For any question about your data, write to <a href=\"mailto:krstevska.vilma95@gmail.com\">krstevska.vilma95@gmail.com</a>." },
+      { "title": "Visit statistics", "text": "To understand how the site is used, we count visits with PostHog, on servers in the European Union (Germany): the pages opened, the language chosen, and clicks on the booking and app buttons. Your internet address is removed and nothing is stored on your device for this. We keep this data for up to one year." },
+      { "title": "Your language choice", "text": "If you choose a language with the flag button, your browser remembers it, so the site opens in that language next time. This choice stays on your device and is never sent to us." },
+      { "title": "Other services", "text": "The site is hosted by Cloudflare, and the statistics code is delivered by jsDelivr. When you book a lesson, you leave this site for Google Calendar, which has its own privacy policy. Like any website, these services see your device's internet address when your browser contacts them." },
+      { "title": "Your rights", "text": "You can ask what we know about you, or ask us to delete it, by writing to the address above. You can also complain to your data protection authority." }
+    ],
+    "updated": "Last updated: 27 October 2026"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist, or no longer exists.",
+    "home": "Back to the home page"
   }
 }

@@ -1,0 +1,16 @@
+---
+// The sun of the Macedonian flag: eight rays around a red disc with a yellow heart.
+interface Props {
+  size?: number;
+}
+const { size = 34 } = Astro.props;
+const rays = [0, 45, 90, 135, 180, 225, 270, 315];
+---
+
+<svg width={size} height={size} viewBox="-50 -50 100 100" aria-hidden="true">
+  <g fill="var(--red)">
+    {rays.map((deg) => <polygon points="-5,-14 5,-14 9,-50 -9,-50" transform={`rotate(${deg})`} />)}
+    <circle r="17" />
+  </g>
+  <circle r="11" fill="var(--sun)" />
+</svg>

@@ -1,0 +1,235 @@
+---
+// Vilma's little chat at the top of the home page: why are you learning, then say hello in Macedonian,
+// then book a free lesson. The visitor answers with buttons; nothing is typed or sent anywhere.
+import { Image } from "astro:assets";
+import photo from "../assets/vilma-profile.jpg";
+import { BOOKING_URL, texts, type Language } from "../i18n";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const t = texts(lang).chat;
+---
+
+<div class="chat" data-chat={JSON.stringify(t)} data-booking={BOOKING_URL}>
+  <div class="who">
+    <Image src={photo} alt="" width={96} height={96} class="avatar" />
+    <span>
+      <span class="name">{t.name}</span>
+      <span class="role">{t.role}</span>
+    </span>
+  </div>
+  <div class="messages" aria-live="polite">
+    <p class="bubble from-vilma" set:html={t.hello} />
+    <p class="bubble from-vilma">{t.ask}</p>
+    <div class="choices" data-step="reason">
+      {
+        t.reasons.map((r, i) => (
+          <button type="button" class="choice" data-reason={i}>
+            {r.label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  .chat {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    background: var(--white);
+    border-radius: 26px;
+    box-shadow: 0 20px 50px rgba(31, 26, 23, 0.16);
+    overflow: hidden;
+  }
+  .who {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .who > span {
+    display: flex;
+    flex-direction: column;
+  }
+  .name {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .role {
+    font-size: 13px;
+    color: var(--muted-2);
+  }
+  .messages {
+    padding: 22px 20px;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--paper);
+  }
+  .messages :global(.bubble) {
+    margin: 0;
+    max-width: 85%;
+    padding: 12px 16px;
+    font-size: 16px;
+    line-height: 1.45;
+    animation: pop 0.25s ease-out;
+  }
+  .messages :global(.from-vilma) {
+    align-self: flex-start;
+    border-radius: 18px 18px 18px 6px;
+    background: var(--sun-soft);
+  }
+  .messages :global(.from-vilma.last) {
+    background: #ffe58a;
+  }
+  .messages :global(.from-you) {
+    align-self: flex-end;
+    border-radius: 18px 18px 6px 18px;
+    background: var(--red);
+    color: var(--white);
+  }
+  .messages :global(.choices) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 6px;
+  }
+  .messages :global(.choice) {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .messages :global(.choice:hover) {
+    background: var(--sun-soft);
+  }
+  .messages :global(.end) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .messages :global(.restart) {
+    min-height: 44px;
+    padding: 0 12px;
+    border: none;
+    background: none;
+    color: var(--muted-2);
+    font-size: 15px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .messages :global(.bubble) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  import { track } from "../scripts/analytics";
+
+  type Answer = { label: string; reply: string; right?: boolean };
+  type ChatTexts = {
+    hello: string;
+    ask: string;
+    reasons: Answer[];
+    yourTurn: string;
+    hellos: Answer[];
+    keepTalking: string;
+    book: string;
+    restart: string;
+  };
+
+  for (const chat of document.querySelectorAll<HTMLElement>("[data-chat]")) {
+    const t: ChatTexts = JSON.parse(chat.dataset.chat!);
+    const booking = chat.dataset.booking!;
+    const box = chat.querySelector<HTMLElement>(".messages")!;
+    const start = box.innerHTML;
+
+    // Our own texts only (from src/locales), so the little bold words can stay as HTML.
+    const bubble = (html: string, from: "vilma" | "you", last = false) => {
+      const p = document.createElement("p");
+      p.className = `bubble from-${from}${last ? " last" : ""}`;
+      p.innerHTML = html;
+      box.append(p);
+    };
+    const choices = (answers: Answer[], pick: (a: Answer) => void) => {
+      const row = document.createElement("div");
+      row.className = "choices";
+      for (const a of answers) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice";
+        b.textContent = a.label;
+        b.addEventListener("click", () => {
+          row.remove();
+          pick(a);
+        });
+        row.append(b);
+      }
+      box.append(row);
+      row.querySelector("button")?.focus({ preventScroll: true });
+    };
+
+    const askHello = () =>
+      choices(t.hellos, (h) => {
+        bubble(h.label, "you");
+        bubble(`${h.reply} ${t.keepTalking}`, "vilma", true);
+        track("chat_hello", { answer: h.label, right: !!h.right });
+        const end = document.createElement("div");
+        end.className = "end";
+        end.innerHTML = `<a class="btn btn-red" href="${booking}" data-track="booking_clicked" data-place="chat"></a><button type="button" class="restart"></button>`;
+        end.querySelector("a")!.textContent = t.book;
+        const again = end.querySelector("button")!;
+        again.textContent = t.restart;
+        again.addEventListener("click", reset);
+        box.append(end);
+      });
+
+    const wire = () => {
+      box.querySelectorAll<HTMLButtonElement>("[data-reason]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const r = t.reasons[Number(b.dataset.reason)];
+          b.parentElement!.remove();
+          bubble(r.label, "you");
+          bubble(r.reply, "vilma");
+          bubble(t.yourTurn, "vilma");
+          track("chat_reason", { reason: r.label });
+          askHello();
+        }),
+      );
+    };
+    function reset() {
+      box.innerHTML = start;
+      wire();
+    }
+    wire();
+  }
+</script>

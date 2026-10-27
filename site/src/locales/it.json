@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "title": "Impara il macedone con Vilma | Lezioni online",
+    "description": "Lezioni di macedone online e personalizzate con Vilma: vere conversazioni fin dalla prima lezione, per la tua famiglia, i tuoi viaggi o la passione per la lingua. La prima lezione è gratuita."
+  },
+  "nav": {
+    "lessons": "Le mie lezioni",
+    "app": "L'app Elena",
+    "contact": "Contatti",
+    "language": "Lingua",
+    "chooseLanguage": "Scegli la lingua"
+  },
+  "hero": {
+    "eyebrow": "Insegnante di macedone · lezioni online",
+    "title": "Parla macedone. Davvero.",
+    "subtitle": "Lezioni personalizzate per sostenere una vera conversazione, riscoprire le tue radici e capire la cultura macedone. Salutami nella chat: ci vogliono 30 secondi.",
+    "cta": "Prenota la tua prima lezione gratuita",
+    "appCta": "Prova l'app gratuita",
+    "photoAlt": "Vilma, insegnante di macedone"
+  },
+  "chat": {
+    "name": "Vilma",
+    "role": "La tua insegnante di macedone",
+    "hello": "<b>Здраво!</b> (Zdravo!) Vuol dire “ciao” in macedone. Sono Vilma.",
+    "ask": "Cosa ti porta al macedone?",
+    "reasons": [
+      { "label": "La mia famiglia", "reply": "Allora partiamo dal macedone che senti a casa, così la prossima volta sarai tu a rispondere." },
+      { "label": "Un viaggio", "reply": "Che bello! Ci esercitiamo per bar, mercati e nuovi incontri, così potrai chiacchierare appena arrivi." },
+      { "label": "Ci vivo", "reply": "Allora rendiamo più facile la vita di tutti i giorni: i vicini, i negozi e due chiacchiere." },
+      { "label": "Per curiosità", "reply": "Il motivo migliore! Ti aspettano un nuovo alfabeto, una grammatica piena di sorprese e tante belle storie." }
+    ],
+    "yourTurn": "Tocca a te: come si dice <b>ciao</b>?",
+    "hellos": [
+      { "label": "Здраво!", "right": true, "reply": "Браво! Hai appena parlato macedone." },
+      { "label": "Благодарам", "right": false, "reply": "Quasi! Благодарам vuol dire “grazie”, utilissimo anche questo. Ciao si dice Здраво." },
+      { "label": "Ајде!", "right": false, "reply": "Ah! Ајде vuol dire “dai, andiamo!”. Ciao si dice Здраво." }
+    ],
+    "keepTalking": "Continuiamo a parlare in una prima lezione gratuita?",
+    "book": "Sì, prenoto la lezione gratuita",
+    "restart": "Ricomincia"
+  },
+  "teaching": {
+    "title": "Come insegno",
+    "intro": "Ogni studente arriva con la sua storia. Costruisco le lezioni intorno alla tua.",
+    "items": [
+      { "title": "Lezioni su misura", "text": "Il tuo ritmo, il tuo livello, i tuoi obiettivi: ritrovare le radici di famiglia, preparare un viaggio o parlare in modo fluente." },
+      { "title": "Prima di tutto, la conversazione", "text": "Parliamo fin dalla prima lezione. La grammatica arriva al momento giusto, spiegata in modo semplice." },
+      { "title": "Secondo i tuoi orari", "text": "Lezioni in videochiamata, quando ti fa comodo, ovunque tu viva." }
+    ]
+  },
+  "elena": {
+    "eyebrow": "Tra una lezione e l'altra",
+    "title": "Viaggia in Macedonia con Elena",
+    "text": "Un'app gratuita per ripassare con calma: Skopje, Ohrid e Bitola in brevi lezioni, con ripassi che tornano al momento giusto.",
+    "cta": "Apri l'app Elena",
+    "alt": "L'app Elena: Elena arriva a Skopje, la prima città del viaggio."
+  },
+  "steps": {
+    "title": "Come si comincia",
+    "step": "Passo",
+    "items": [
+      { "title": "Un primo incontro gratuito", "text": "Ci conosciamo e mi racconti il tuo progetto." },
+      { "title": "Un percorso per te", "text": "Preparo un percorso adatto al tuo livello e ai tuoi obiettivi." },
+      { "title": "Lezioni regolari", "text": "Lezioni in videochiamata, e l'app Elena per ripassare tra una lezione e l'altra." }
+    ]
+  },
+  "book": {
+    "title": "Hai voglia di dire “Здраво”?",
+    "text": "Prenota una prima lezione gratuita per parlare dei tuoi obiettivi.",
+    "cta": "Scegli un orario"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "contact": "Contatti"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "description": "Come macedonianwithvilma.com tratta i tuoi dati: niente pubblicità, niente cookie, statistiche delle visite senza cookie.",
+    "intro": "Questo sito presenta le lezioni di macedone di Vilma. Non ha pubblicità, non usa cookie e non mostra banner sui cookie.",
+    "sections": [
+      { "title": "Chi è responsabile", "text": "Vilma Krstevska, insegnante di macedone. Per qualsiasi domanda sui tuoi dati, scrivi a <a href=\"mailto:krstevska.vilma95@gmail.com\">krstevska.vilma95@gmail.com</a>." },
+      { "title": "Statistiche delle visite", "text": "Per capire come viene usato il sito, contiamo le visite con PostHog, su server nell'Unione europea (Germania): le pagine aperte, la lingua scelta e i clic sui pulsanti di prenotazione e dell'app. Il tuo indirizzo internet viene cancellato e per questo non viene salvato nulla sul tuo dispositivo. Conserviamo questi dati per un anno al massimo." },
+      { "title": "La lingua che scegli", "text": "Se scegli una lingua con il pulsante della bandiera, il tuo browser la ricorda, così la prossima volta il sito si apre in quella lingua. Questa scelta resta sul tuo dispositivo e non ci viene mai inviata." },
+      { "title": "Altri servizi", "text": "Il sito è ospitato da Cloudflare e il codice delle statistiche è fornito da jsDelivr. Quando prenoti una lezione, lasci questo sito per Google Calendar, che ha la sua informativa sulla privacy. Come per qualsiasi sito, questi servizi vedono l'indirizzo internet del tuo dispositivo quando il tuo browser li contatta." },
+      { "title": "I tuoi diritti", "text": "Puoi chiedere quali dati abbiamo su di te, o chiederne la cancellazione, scrivendo all'indirizzo qui sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali o all'autorità del tuo paese." }
+    ],
+    "updated": "Ultimo aggiornamento: 27 ottobre 2026"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "text": "Questa pagina non esiste, o non esiste più.",
+    "home": "Torna alla pagina iniziale"
+  }
+}

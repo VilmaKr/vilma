@@ -1,19 +1,53 @@
 ---
-import { useTranslations, type Language } from '../i18n';
-// This does not work. Don't know why. Maybe get url from Astro.url.pathname instead of Astro.currentLocale
-const lang = Astro.currentLocale as Language;
+// Shown for any address that doesn't exist. It can't know the visitor's language in advance, so it
+// starts in English and switches to the language of the address (/fr/…) or the saved choice.
+import Layout from "../layouts/Layout.astro";
+import { LANGUAGES, texts } from "../i18n";
 
-const t = useTranslations(lang);
+const all = Object.fromEntries(LANGUAGES.map((l) => [l.code, texts(l.code).notFound]));
+const t = all.en;
 ---
 
-<html lang={lang}>
-  <head>
-    <title>{t("404.title")}</title>
-    <meta http-equiv="refresh" content={`0;url=/${lang || "en"}/`} />
-  </head>
-  <body>
-    <h1>{t("404.title")}</h1>
-    <p>{t("404.description")}</p>
-    <a href={`/${lang || "en"}/`}>{t("nav.home")}</a>
-  </body>
-</html>
+<Layout lang="en" title={`${t.title} · Macedonian with Vilma`} description={t.text}>
+  <section class="wrap missing" data-texts={JSON.stringify(all)}>
+    <h1 class="title" data-key="title">{t.title}</h1>
+    <p data-key="text">{t.text}</p>
+    <a class="btn btn-red" href="/en/" data-key="home">{t.home}</a>
+  </section>
+</Layout>
+
+<style>
+  .missing {
+    padding-block: 96px 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  h1 {
+    font-size: clamp(34px, 5vw, 52px);
+  }
+  p {
+    margin: 0;
+    font-size: 18px;
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-texts]")!;
+  const all: Record<string, Record<string, string>> = JSON.parse(box.dataset.texts!);
+  let lang = location.pathname.split("/")[1];
+  if (!(lang in all)) {
+    try {
+      lang = localStorage.getItem("site-lang") ?? "en";
+    } catch {
+      lang = "en";
+    }
+  }
+  if (lang in all && lang !== "en") {
+    document.documentElement.lang = lang;
+    box.querySelectorAll<HTMLElement>("[data-key]").forEach((el) => (el.textContent = all[lang][el.dataset.key!]));
+    box.querySelector("a")!.setAttribute("href", `/${lang}/`);
+  }
+</script>
