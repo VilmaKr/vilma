@@ -55,7 +55,13 @@ function setNav(route) {
   badge.textContent = due;
   badge.hidden = !due;
   document.getElementById("sun-count").textContent = store.totalSuns();
-  document.getElementById("account-link").textContent = cloud.current().user ? "Account ✓" : "Sign in";
+  // The account is a round icon in the top bar: a little green tick once signed in.
+  const acct = document.getElementById("account-link");
+  const label = cloud.current().user ? "Your account" : "Sign in";
+  acct.classList.toggle("on", route === "account");
+  acct.classList.toggle("in", !!cloud.current().user);
+  acct.setAttribute("aria-label", label);
+  acct.title = label;
 }
 const lessonName = (L) => `${L.town.en} · Lesson ${L.index + 1} · ${L.mk} (${L.en})`;
 // Small flag next to the progress bar: opens the help button's report form for this question.
