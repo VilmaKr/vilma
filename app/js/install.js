@@ -4,6 +4,7 @@
 // the taps to do instead, for the browser the student is using, with an arrow to the right button.
 import { elena } from "./art.js";
 import * as stats from "./analytics.js";
+import { t } from "./i18n.js";
 
 const ua = navigator.userAgent;
 const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -28,7 +29,7 @@ function showTop() {
 export function init() {
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   const b = document.getElementById("get-app");
-  b.innerHTML = `${PHONE_IC}<span>Get the app</span>`;
+  b.innerHTML = `${PHONE_IC}<span>${t("Get the app")}</span>`;
   b.addEventListener("click", () => go("top"));
   showTop();
   addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; showTop(); });
@@ -46,11 +47,11 @@ async function go(from) {
     return showTop();
   }
   stats.track("install_steps_shown", { from, device: ios ? "ios" : android ? "android" : "other", browser });
-  panel("Elena on your phone", "Елена на телефонот", `${browser === "inapp" ? "" : phone()}${steps()}`);
+  panel(t("Elena on your phone"), "Елена на телефонот", `${browser === "inapp" ? "" : phone()}${steps()}`);
   const arrow = where();
   if (arrow) document.body.insertAdjacentHTML("beforeend", `<div class="ins-arrow ${arrow}" id="ins-arrow" aria-hidden="true"><span>${arrow === "up" ? "↑" : "↓"}</span></div>`);
   document.getElementById("ins-copy")?.addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(location.origin); e.target.textContent = "Copied ✓"; } catch (err) { e.target.textContent = location.host; }
+    try { await navigator.clipboard.writeText(location.origin); e.target.textContent = t("Copied ✓"); } catch (err) { e.target.textContent = location.host; }
   });
 }
 // Where the button for step 1 sits on the screen, when we're sure: an arrow points at it.
@@ -66,25 +67,28 @@ const DOTS = `<svg class="ins-ic" viewBox="0 0 24 24" aria-hidden="true"><circle
 const MORE = `<svg class="ins-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>`;
 const BARS = `<svg class="ins-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 const ADD = `<svg class="ins-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
-const ADD_STEPS = [`Tap <b>Add to Home Screen</b> ${ADD}. Don't see it? Scroll down the list.`, `Tap <b>Add</b>. Elena's icon is on your home screen!`];
+// The words in bold are the phone's own buttons: in the phone's language, which is usually the student's.
+const IC = { share: SHARE, dots: DOTS, more: MORE, bars: BARS, add: ADD };
+const ADD_STEPS = [t("Tap <b>Add to Home Screen</b> {add}. Don't see it? Scroll down the list.", IC), t("Tap <b>Add</b>. Elena's icon is on your home screen!")];
 const STEPS = {
   ios: {
-    chrome: [`Tap the <b>Share</b> button ${SHARE} at the top right, in the address bar.`, ...ADD_STEPS],
-    safari: [ipad ? `Tap the <b>Share</b> button ${SHARE} at the top right.` : `Tap the <b>Share</b> button ${SHARE} in Safari's bar. Only see ${MORE}? Tap it, then <b>Share</b>.`, ...ADD_STEPS],
-    firefox: [`Tap the menu ${BARS} at the bottom right, then <b>Share</b> ${SHARE}.`, ...ADD_STEPS],
-    edge: [`Tap ${MORE} at the bottom, then <b>Share</b> ${SHARE}.`, ...ADD_STEPS],
+    chrome: [t("Tap the <b>Share</b> button {share} at the top right, in the address bar.", IC), ...ADD_STEPS],
+    safari: [ipad ? t("Tap the <b>Share</b> button {share} at the top right.", IC) : t("Tap the <b>Share</b> button {share} in Safari's bar. Only see {more}? Tap it, then <b>Share</b>.", IC), ...ADD_STEPS],
+    firefox: [t("Tap the menu {bars} at the bottom right, then <b>Share</b> {share}.", IC), ...ADD_STEPS],
+    edge: [t("Tap {more} at the bottom, then <b>Share</b> {share}.", IC), ...ADD_STEPS],
   },
   android: {
-    chrome: [`Tap the menu ${DOTS} at the top right.`, `Tap <b>Add to Home screen</b> or <b>Install app</b>.`, `Tap <b>Install</b> (or <b>Add</b>). Elena's icon is on your home screen!`],
-    samsung: [`Tap the menu ${BARS} at the bottom right.`, `Tap <b>Add page to</b>, then <b>Home screen</b>.`, `Tap <b>Add</b>. Elena's icon is on your home screen!`],
-    firefox: [`Tap the menu ${DOTS}.`, `Tap <b>Add to Home screen</b> or <b>Install</b>.`, `Tap <b>Add</b>. Elena's icon is on your home screen!`],
+    chrome: [t("Tap the menu {dots} at the top right.", IC), t("Tap <b>Add to Home screen</b> or <b>Install app</b>."), t("Tap <b>Install</b> (or <b>Add</b>). Elena's icon is on your home screen!")],
+    samsung: [t("Tap the menu {bars} at the bottom right.", IC), t("Tap <b>Add page to</b>, then <b>Home screen</b>."), t("Tap <b>Add</b>. Elena's icon is on your home screen!")],
+    firefox: [t("Tap the menu {dots}.", IC), t("Tap <b>Add to Home screen</b> or <b>Install</b>."), t("Tap <b>Add</b>. Elena's icon is on your home screen!")],
   },
 };
 function steps() {
   // Inside Instagram, Facebook… the page can't be added: it has to be opened in the real browser first.
-  if (browser === "inapp") return `<p><b>This page is open inside another app.</b> To put Elena on your phone, open it in ${ios ? "Safari" : "Chrome"} first:</p>
-    <ol class="ins-steps"><li><span class="ins-n">1</span><span>Tap ${MORE} or ${DOTS} at the top or bottom of the screen.</span></li><li><span class="ins-n">2</span><span>Tap <b>Open in browser</b> (or <b>Open in ${ios ? "Safari" : "Chrome"}</b>).</span></li><li><span class="ins-n">3</span><span>Tap <b>Get the app</b> again over there.</span></li></ol>
-    <button type="button" class="btn" id="ins-copy">Copy the link</button>`;
+  const real = ios ? "Safari" : "Chrome";
+  if (browser === "inapp") return `<p>${t("<b>This page is open inside another app.</b> To put Elena on your phone, open it in {browser} first:", { browser: real })}</p>
+    <ol class="ins-steps"><li><span class="ins-n">1</span><span>${t("Tap {more} or {dots} at the top or bottom of the screen.", IC)}</span></li><li><span class="ins-n">2</span><span>${t("Tap <b>Open in browser</b> (or <b>Open in {browser}</b>).", { browser: real })}</span></li><li><span class="ins-n">3</span><span>${t("Tap <b>{button}</b> again over there.", { button: t("Get the app") })}</span></li></ol>
+    <button type="button" class="btn" id="ins-copy">${t("Copy the link")}</button>`;
   const list = STEPS[ios ? "ios" : "android"][browser] || STEPS[ios ? "ios" : "android"][ios ? "safari" : "chrome"];
   return `<ol class="ins-steps">${list.map((s, i) => `<li><span class="ins-n">${i + 1}</span><span>${s}</span></li>`).join("")}</ol>`;
 }
@@ -99,8 +103,8 @@ function phone() {
 // After installing on Android or a computer: a little party.
 function party() {
   const suns = Array.from({ length: 14 }, (_, i) => `<span class="ins-sun" style="--a:${i * 26}deg;--d:${(i % 4) * 0.08}s">☀</span>`).join("");
-  panel("Great!", "Супер!", `<div class="ins-party"><div class="ins-burst" aria-hidden="true">${suns}</div><div class="elena">${elena("cheer")}</div></div>
-    <p style="text-align:center"><b>Elena is on your home screen.</b><br><span class="muted">Tap her icon any time and we'll go on with the journey. До скоро!</span></p>`);
+  panel(t("Great!"), "Супер!", `<div class="ins-party"><div class="ins-burst" aria-hidden="true">${suns}</div><div class="elena">${elena("cheer")}</div></div>
+    <p style="text-align:center"><b>${t("Elena is on your home screen.")}</b><br><span class="muted">${t("Tap her icon any time and we'll go on with the journey.")} До скоро!</span></p>`);
 }
 
 let opener = null;
@@ -109,7 +113,7 @@ function panel(title, mk, body) {
   opener = document.activeElement;
   document.body.insertAdjacentHTML("beforeend", `<div class="hp-scrim" id="ins-scrim"></div>
     <section class="ins-panel" id="ins-panel" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ins-title">
-      <div class="hp-head"><h2 id="ins-title">${title}<small lang="mk">${mk}</small></h2><button type="button" class="hp-icon" id="ins-x" aria-label="Close">✕</button></div>
+      <div class="hp-head"><h2 id="ins-title">${title}<small lang="mk">${mk}</small></h2><button type="button" class="hp-icon" id="ins-x" aria-label="${t("Close")}">✕</button></div>
       <div class="hp-body">${body}<button type="button" class="btn primary wide" id="ins-ok">OK</button></div></section>`);
   document.getElementById("ins-scrim").addEventListener("click", close);
   document.getElementById("ins-x").addEventListener("click", close);

@@ -1,6 +1,7 @@
 // Accounts (e-mail link or Google) and syncing with Supabase. The app keeps working without them:
 // progress always lives in this browser first, and is copied to the account when signed in.
 import * as store from "./store.js";
+import { t } from "./i18n.js";
 
 const PROJECT = "https://iwtgcgtzkuhnioggrngn.supabase.co";
 // Publishable key: public by design. The database rules only let each student read and write their own row.
@@ -89,9 +90,9 @@ async function push() {
 
 // A problem or question from the help button. Works with or without an account.
 export async function sendReport(report) {
-  if (!sb) return "You seem to be offline. Check your connection and try again.";
+  if (!sb) return t("You seem to be offline. Check your connection and try again.");
   const { error } = await sb.from("reports").insert(report);
-  return error ? "We couldn't send your message right now. Please try again in a moment." : null;
+  return error ? t("We couldn't send your message right now. Please try again in a moment.") : null;
 }
 
 // The signed-in Supabase client, for Vilma's teacher page (teacher.js).
@@ -102,9 +103,9 @@ const home = () => location.origin + location.pathname;
 export async function sendLink(email) {
   const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: home() } });
   if (!error) return null;
-  if (error.status === 429 || /rate limit/i.test(error.message)) return "Too many e-mails were sent just now. Please wait a few minutes and try again.";
-  if (/invalid/i.test(error.message)) return "This e-mail address doesn't look right. Please check it.";
-  return "We couldn't send the e-mail right now. Please try again later.";
+  if (error.status === 429 || /rate limit/i.test(error.message)) return t("Too many e-mails were sent just now. Please wait a few minutes and try again.");
+  if (/invalid/i.test(error.message)) return t("This e-mail address doesn't look right. Please check it.");
+  return t("We couldn't send the e-mail right now. Please try again later.");
 }
 
 // The code printed in the same e-mail. On an iPhone, the app on the home screen doesn't share the browser's
@@ -112,8 +113,8 @@ export async function sendLink(email) {
 export async function verifyCode(email, token) {
   const { error } = await sb.auth.verifyOtp({ email, token, type: "email" });
   if (!error) return null;
-  if (error.status === 429 || /rate limit/i.test(error.message)) return "Too many tries just now. Please wait a few minutes and try again.";
-  return "This code doesn't work: it may be mistyped, already used or more than an hour old. Check it, or ask for a new e-mail.";
+  if (error.status === 429 || /rate limit/i.test(error.message)) return t("Too many tries just now. Please wait a few minutes and try again.");
+  return t("This code doesn't work: it may be mistyped, already used or more than an hour old. Check it, or ask for a new e-mail.");
 }
 
 export function google() {
@@ -122,7 +123,7 @@ export function google() {
 
 export async function signOut() {
   // Never wipe this device before its progress is safely in the account.
-  if (!(await push())) return "We couldn't save your progress, so you're still signed in. Check your connection and try again.";
+  if (!(await push())) return t("We couldn't save your progress, so you're still signed in. Check your connection and try again.");
   await sb.auth.signOut();
   s.user = null;
   // The progress is safe in the account; this device starts fresh (it may be shared).
