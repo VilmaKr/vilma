@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import Layout from "../../layouts/Layout.astro";
 import Chat from "../../components/Chat.astro";
 import { APP_URL, BOOKING_URL, LANGUAGES, texts, type Language } from "../../i18n";
+import { PREPLY, REVIEWS } from "../../reviews";
 import elenaEn from "../../assets/elena-en.png";
 import elenaFr from "../../assets/elena-fr.png";
 import elenaIt from "../../assets/elena-it.png";
@@ -15,6 +16,9 @@ const lang = Astro.params.lang as Language;
 const t = texts(lang);
 // The app speaks English, French and Italian: the Macedonian page shows it in English.
 const elena = { en: elenaEn, fr: elenaFr, it: elenaIt, mk: elenaEn }[lang];
+// "{reviews} reviews" → "10 reviews", with the Preply numbers from src/reviews.ts.
+const preply = (line: string) =>
+  line.replace(/\{(rating|reviews|lessons)\}/g, (_, key: keyof typeof PREPLY) => String(PREPLY[key]));
 const arrow = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
 ---
 
@@ -30,6 +34,10 @@ const arrow = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
         </a>
         <a class="btn btn-outline" href={APP_URL} data-track="app_clicked" data-place="hero">{t.hero.appCta}</a>
       </div>
+      <p class="rating">
+        <span class="stars" role="img" aria-label={t.reviews.stars}>★★★★★</span>
+        <span set:html={preply(t.reviews.line)} />
+      </p>
     </div>
     <div class="hero-chat">
       <div class="sun" aria-hidden="true"></div>
@@ -56,6 +64,39 @@ const arrow = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
       </div>
     </div>
   </section>
+
+  {
+    REVIEWS.length > 0 && (
+      <section id="reviews" class="wrap reviews">
+        <div class="reviews-head">
+          <div class="section-head">
+            <h2 class="title">{t.reviews.title}</h2>
+            <p class="lead">{t.reviews.intro}</p>
+          </div>
+          <p class="badge">
+            <span class="stars" role="img" aria-label={t.reviews.stars}>
+              ★★★★★
+            </span>
+            <span set:html={preply(t.reviews.badge)} />
+          </p>
+        </div>
+        <div class="cards">
+          {REVIEWS.map((r) => (
+            <figure class="card">
+              <span class="quote-mark" aria-hidden="true">
+                “
+              </span>
+              <blockquote lang={r.lang}>{r.text}</blockquote>
+              <figcaption>
+                <span class="who">{r.name}</span>
+                <span class="tag">{t.reviews.tags[r.reason]}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
 
   <section id="elena" class="wrap elena-wrap">
     <div class="elena">
@@ -153,6 +194,92 @@ const arrow = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
     background: var(--sun);
     top: -8%;
     right: -4%;
+  }
+
+  /* Preply rating under the buttons, and the same numbers on the reviews section. */
+  .rating,
+  .badge {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .rating :global(b),
+  .badge :global(b) {
+    color: var(--ink);
+  }
+  .stars {
+    color: #d99a00;
+    font-size: 19px;
+    letter-spacing: 2px;
+  }
+
+  /* What my students say */
+  .reviews {
+    padding-top: 88px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .reviews-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .badge {
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--sun-soft);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    margin: 0;
+    padding: 28px;
+    border-radius: 22px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(31, 26, 23, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .quote-mark {
+    font-family: var(--font-title);
+    font-size: 56px;
+    line-height: 0.6;
+    color: var(--sun);
+  }
+  .card blockquote {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .card figcaption {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .who {
+    font-weight: 600;
+  }
+  .tag {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--sun-soft);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--red-text);
   }
 
   /* How I teach */

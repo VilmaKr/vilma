@@ -48,6 +48,26 @@
       { "title": "Around your schedule", "text": "Online video lessons, planned when it suits you, wherever you live." }
     ]
   },
+  "reviews": {
+    "stars": "5 out of 5 stars",
+    "line": "<b>{rating}</b> from {reviews} student reviews · {lessons} lessons taught on Preply",
+    "badge": "<b>{rating}</b> · {reviews} reviews · {lessons} lessons on Preply",
+    "title": "What my students say",
+    "intro": "Families, travellers and language lovers, from beginners to fluent speakers.",
+    "tags": {
+      "family": "Learns for family",
+      "travel": "Learns for travel",
+      "live": "Lives in Macedonia",
+      "curious": "Learns for the joy of it",
+      "kids": "Lessons for kids"
+    },
+    "chat": {
+      "family": "Another student who learns for their family:",
+      "travel": "A student who prepared a trip:",
+      "live": "A student who lives in Macedonia:",
+      "curious": "A student who learns just for the joy of it:"
+    }
+  },
   "elena": {
     "eyebrow": "Between two lessons",
     "title": "Travel through Macedonia with Elena",

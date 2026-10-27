@@ -4,15 +4,23 @@
 import { Image } from "astro:assets";
 import photo from "../assets/vilma-profile.jpg";
 import { BOOKING_URL, texts, type Language } from "../i18n";
+import { REVIEWS } from "../reviews";
 
 interface Props {
   lang: Language;
 }
 const { lang } = Astro.props;
-const t = texts(lang).chat;
+const all = texts(lang);
+const t = all.chat;
+// The chat's four answers, in the order of t.reasons: after each, a review from a student with the same reason.
+const reasonIds = ["family", "travel", "live", "curious"] as const;
+const quotes = reasonIds.map((id) => {
+  const review = REVIEWS.find((r) => r.reason === id);
+  return review ? { label: all.reviews.chat[id], text: review.text, name: review.name, lang: review.lang } : null;
+});
 ---
 
-<div class="chat" data-chat={JSON.stringify(t)} data-booking={BOOKING_URL}>
+<div class="chat" data-chat={JSON.stringify(t)} data-quotes={JSON.stringify(quotes)} data-booking={BOOKING_URL}>
   <div class="who">
     <Image src={photo} alt="" width={96} height={96} class="avatar" />
     <span>
@@ -101,6 +109,27 @@ const t = texts(lang).chat;
     background: var(--red);
     color: var(--white);
   }
+  .messages :global(.student) {
+    margin: 0;
+    align-self: flex-start;
+    max-width: 85%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--line-2);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+    animation: pop 0.25s ease-out;
+  }
+  .messages :global(.student figcaption) {
+    font-weight: 600;
+    color: var(--red-text);
+    margin-bottom: 4px;
+  }
+  .messages :global(.student blockquote) {
+    margin: 0;
+  }
   .messages :global(.choices) {
     display: flex;
     flex-wrap: wrap;
@@ -167,8 +196,11 @@ const t = texts(lang).chat;
     restart: string;
   };
 
+  type Quote = { label: string; text: string; name: string; lang: string } | null;
+
   for (const chat of document.querySelectorAll<HTMLElement>("[data-chat]")) {
     const t: ChatTexts = JSON.parse(chat.dataset.chat!);
+    const quotes: Quote[] = JSON.parse(chat.dataset.quotes!);
     const booking = chat.dataset.booking!;
     const box = chat.querySelector<HTMLElement>(".messages")!;
     const start = box.innerHTML;
@@ -179,6 +211,18 @@ const t = texts(lang).chat;
       p.className = `bubble from-${from}${last ? " last" : ""}`;
       p.innerHTML = html;
       box.append(p);
+    };
+    // A student's own words: set as text, never as HTML.
+    const studentSays = (q: NonNullable<Quote>) => {
+      const fig = document.createElement("figure");
+      fig.className = "student";
+      const caption = document.createElement("figcaption");
+      caption.textContent = q.label;
+      const quote = document.createElement("blockquote");
+      quote.lang = q.lang;
+      quote.textContent = `“${q.text}” — ${q.name}`;
+      fig.append(caption, quote);
+      box.append(fig);
     };
     const choices = (answers: Answer[], pick: (a: Answer) => void) => {
       const row = document.createElement("div");
@@ -216,10 +260,12 @@ const t = texts(lang).chat;
     const wire = () => {
       box.querySelectorAll<HTMLButtonElement>("[data-reason]").forEach((b) =>
         b.addEventListener("click", () => {
-          const r = t.reasons[Number(b.dataset.reason)];
+          const i = Number(b.dataset.reason);
+          const r = t.reasons[i];
           b.parentElement!.remove();
           bubble(r.label, "you");
           bubble(r.reply, "vilma");
+          if (quotes[i]) studentSays(quotes[i]!);
           bubble(t.yourTurn, "vilma");
           track("chat_reason", { reason: r.label });
           askHello();

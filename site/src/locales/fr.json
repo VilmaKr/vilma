@@ -48,6 +48,26 @@
       { "title": "Selon votre emploi du temps", "text": "Des cours en visio, quand cela vous arrange, où que vous viviez." }
     ]
   },
+  "reviews": {
+    "stars": "5 étoiles sur 5",
+    "line": "<b>{rating}</b> sur {reviews} avis d'élèves · {lessons} cours donnés sur Preply",
+    "badge": "<b>{rating}</b> · {reviews} avis · {lessons} cours sur Preply",
+    "title": "Ce que disent mes élèves",
+    "intro": "Des familles, des voyageurs et des passionnés de langues, des débutants aux plus avancés.",
+    "tags": {
+      "family": "Pour sa famille",
+      "travel": "Pour voyager",
+      "live": "Vit en Macédoine",
+      "curious": "Par plaisir",
+      "kids": "Cours pour enfants"
+    },
+    "chat": {
+      "family": "Un autre élève qui apprend pour sa famille :",
+      "travel": "Un élève qui a préparé un voyage :",
+      "live": "Un élève qui vit en Macédoine :",
+      "curious": "Un élève qui apprend juste par plaisir :"
+    }
+  },
   "elena": {
     "eyebrow": "Entre deux cours",
     "title": "Voyagez en Macédoine avec Elena",

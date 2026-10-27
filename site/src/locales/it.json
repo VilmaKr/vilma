@@ -48,6 +48,26 @@
       { "title": "Secondo i tuoi orari", "text": "Lezioni in videochiamata, quando ti fa comodo, ovunque tu viva." }
     ]
   },
+  "reviews": {
+    "stars": "5 stelle su 5",
+    "line": "<b>{rating}</b> su {reviews} recensioni di studenti · {lessons} lezioni tenute su Preply",
+    "badge": "<b>{rating}</b> · {reviews} recensioni · {lessons} lezioni su Preply",
+    "title": "Cosa dicono i miei studenti",
+    "intro": "Famiglie, viaggiatori e appassionati di lingue, dai principianti ai più esperti.",
+    "tags": {
+      "family": "Per la famiglia",
+      "travel": "Per viaggiare",
+      "live": "Vive in Macedonia",
+      "curious": "Per passione",
+      "kids": "Lezioni per bambini"
+    },
+    "chat": {
+      "family": "Un altro studente che impara per la famiglia:",
+      "travel": "Uno studente che ha preparato un viaggio:",
+      "live": "Uno studente che vive in Macedonia:",
+      "curious": "Uno studente che impara per passione:"
+    }
+  },
   "elena": {
     "eyebrow": "Tra una lezione e l'altra",
     "title": "Viaggia in Macedonia con Elena",
