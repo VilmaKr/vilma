@@ -90,12 +90,10 @@ function home() {
     ${!fresh ? `<div class="card review-card"><div class="elena">${elena(due ? "think" : "joy")}</div><div><h3>${due ? `${due} thing${due > 1 ? "s" : ""} to review today` : "Nothing to review today"}</h3>
       <p class="fine">${due ? "Words and questions come back just before you'd forget them: after 1 day, then 2, 4, 7, 15 and 30." : nextIn ? `Next review in ${nextIn} day${nextIn > 1 ? "s" : ""}.` : "Finish a lesson and its words will come back here tomorrow."}</p></div>
       ${due ? `<a class="btn primary" href="#/review">Review</a>` : ""}</div>` : ""}
-    ${install.card(talk)}
     ${TOWNS.map((t, ti) => townBlock(t, ti)).join("")}
     ${COMING.map((c) => `<div class="card town locked"><div class="town-head"><div class="thumb">${SCENES[c.id] ? SCENES[c.id]() : ""}</div><div><p class="eyebrow">Coming soon</p><h2>${esc(c.mk)} · ${esc(c.en)}</h2><p class="muted">${esc(c.line.en)}</p></div></div></div>`).join("")}
     <p class="fine">${savedLine()}</p>
   </div>`;
-  install.wire(view);
 }
 function townBlock(t, ti) {
   const st = store.get();
@@ -421,8 +419,6 @@ cloud.onChange(() => {
   else if (name === "") home();
   else setNav(name);
 });
-// The install card appears once the browser says it can install, and changes after a tap.
-install.onChange(() => { if (!location.hash.replace(/^#\/?/, "") && !walled("")) home(); });
 cloud.init();
 help.init();
 stats.init();

@@ -1,11 +1,10 @@
 // "Get the app": puts Elena on the student's home screen, so they open her like any other app.
-// A button in the top bar (every screen) and a card on the journey. Android and computers (Chrome, Edge…)
+// A button in the top bar, on every screen. Android and computers (Chrome, Edge…)
 // install in one tap. iPhones and iPads have no install button for websites, so a small window shows
 // the taps to do instead, for the browser the student is using, with an arrow to the right button.
 import { elena } from "./art.js";
 import * as stats from "./analytics.js";
 
-const HIDE = "elena-install-hidden";
 const ua = navigator.userAgent;
 const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const android = /Android/.test(ua);
@@ -15,14 +14,10 @@ const browser = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|Snapchat/.t
   : ios ? "safari" : /SamsungBrowser/.test(ua) ? "samsung" : /Firefox/.test(ua) ? "firefox" : "chrome";
 const ipad = ios && !/iPhone|iPod/.test(ua);
 let prompt = null; // the browser's own install window, when it offers one
-const listeners = new Set();
-const emit = () => { showTop(); listeners.forEach((fn) => fn()); };
-export const onChange = (fn) => listeners.add(fn);
 
 export const installed = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 // Worth offering here: the browser can install, or it's a phone where the steps work.
 export const possible = () => !installed() && (!!prompt || ios || android);
-function hidden() { try { return !!localStorage.getItem(HIDE); } catch (e) { return false; } }
 
 const PHONE_IC = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7M9 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function showTop() {
@@ -36,8 +31,8 @@ export function init() {
   b.innerHTML = `${PHONE_IC}<span>Get the app</span>`;
   b.addEventListener("click", () => go("top"));
   showTop();
-  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; emit(); });
-  addEventListener("appinstalled", () => { prompt = null; stats.track("app_installed"); party(); emit(); });
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); prompt = e; showTop(); });
+  addEventListener("appinstalled", () => { prompt = null; stats.track("app_installed"); party(); showTop(); });
 }
 
 // The tap on any "Get the app" button: the browser's own window if it has one, otherwise the steps.
@@ -48,7 +43,7 @@ async function go(from) {
     p.prompt();
     const { outcome } = await p.userChoice.catch(() => ({ outcome: "dismissed" }));
     stats.track("install_prompt", { outcome, from });
-    return emit();
+    return showTop();
   }
   stats.track("install_steps_shown", { from, device: ios ? "ios" : android ? "android" : "other", browser });
   panel("Elena on your phone", "Елена на телефонот", `${browser === "inapp" ? "" : phone()}${steps()}`);
@@ -130,18 +125,3 @@ function close() {
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 
-// The card on the journey screen. talk() draws Elena with her speech bubble.
-export function card(talk) {
-  if (!possible() || hidden()) return "";
-  return `<div class="card" id="install">${talk("wave", "Стави ме на телефонот!", "Put me on your phone! I'll sit on your home screen like any other app: one tap and we're learning, no link to look for.")}
-    <div class="row"><button type="button" class="btn primary" data-ins="go">${PHONE_IC.replace("<svg", '<svg class="ins-ic"')}Get the app</button><button type="button" class="btn ghost" data-ins="hide">Not now</button></div></div>`;
-}
-
-// Buttons inside the view, wherever card() was drawn.
-export function wire(root) {
-  root.querySelectorAll("[data-ins]").forEach((b) => b.addEventListener("click", () => {
-    if (b.dataset.ins === "go") return go("card");
-    try { localStorage.setItem(HIDE, "1"); } catch (e) { /* shown again next visit: fine */ }
-    emit();
-  }));
-}

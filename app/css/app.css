@@ -305,7 +305,7 @@ body:has(.sheet) .hp-fab,body:has(.sheet) .hp-hint{display:none}
 .tp-report:last-child{border-bottom:0}
 .tp-report .ctx{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
 
-/* "Get the app" (js/install.js): top-bar button, journey card, steps window, party */
+/* "Get the app" (js/install.js): top-bar button, steps window, party */
 .get-app{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 9px;border-radius:99px;border:1.5px solid var(--sun);background:var(--sun-soft);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}
 .get-app[hidden]{display:none}
 .get-app svg{width:18px;height:18px;color:var(--lake);animation:wiggle 4s ease-in-out 1s infinite}
@@ -313,7 +313,6 @@ body:has(.sheet) .hp-fab,body:has(.sheet) .hp-hint{display:none}
 @media (max-width:360px){.get-app span{display:none}.get-app{padding:0 8px}}
 @keyframes wiggle{0%,86%,100%{transform:none}89%{transform:rotate(-14deg)}92%{transform:rotate(12deg)}95%{transform:rotate(-8deg)}98%{transform:rotate(4deg)}}
 .ins-ic{width:20px;height:20px;vertical-align:-4px;color:var(--lake);flex:none}
-.btn.primary .ins-ic{color:inherit}
 .ins-panel:focus{outline:none}
 .ins-panel{position:fixed;z-index:50;inset:0;margin:auto;height:fit-content;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 40px);background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden;animation:pop .2s ease-out}
 @media (max-width:560px){.ins-panel{top:auto;margin:0;width:auto;max-height:90dvh;border-radius:20px 20px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);animation:rise .2s ease-out}}
