@@ -1,6 +1,6 @@
 // "Get the app": puts Elena on the student's home screen, so they open her like any other app.
-// A button in the top bar, on every screen. Android and computers (Chrome, Edge…)
-// install in one tap. iPhones and iPads have no install button for websites, so a small window shows
+// A button in the top bar, on every screen, on phones and tablets only: on a computer the app changes little.
+// Android installs in one tap. iPhones and iPads have no install button for websites, so a small window shows
 // the taps to do instead, for the browser the student is using, with an arrow to the right button.
 import { elena } from "./art.js";
 import * as stats from "./analytics.js";
@@ -17,8 +17,8 @@ const ipad = ios && !/iPhone|iPod/.test(ua);
 let prompt = null; // the browser's own install window, when it offers one
 
 export const installed = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-// Worth offering here: the browser can install, or it's a phone where the steps work.
-export const possible = () => !installed() && (!!prompt || ios || android);
+// Worth offering on phones and tablets, where the app sits on the home screen. Not on computers.
+export const possible = () => !installed() && (ios || android);
 
 const PHONE_IC = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7M9 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function showTop() {
