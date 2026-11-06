@@ -2,14 +2,16 @@
 import skopje from "./skopje.js";
 import ohrid from "./ohrid.js";
 import bitola from "./bitola.js";
+import strumica from "./strumica.js";
 
 export const TOWNS = [
   { id: "skopje", mk: "Скопје", en: "Skopje", level: "A1", line: { mk: "Елена пристигнува во главниот град.", en: "Elena arrives in the capital." }, lessons: skopje },
   { id: "ohrid", mk: "Охрид", en: "Ohrid", level: "A1", line: { mk: "Една недела на езерото.", en: "A week by the lake." }, lessons: ohrid },
   { id: "bitola", mk: "Битола", en: "Bitola", level: "A1", line: { mk: "Кафе на Широк сокак со нови пријатели.", en: "Coffee on Širok Sokak with new friends." }, lessons: bitola },
+  { id: "strumica", mk: "Струмица", en: "Strumica", level: "A1", line: { mk: "Пазар полн со бои и вкусна храна.", en: "A market full of colour and good food." }, lessons: strumica },
 ];
 export const COMING = [
-  { id: "strumica", mk: "Струмица", en: "Strumica", line: { mk: "Пазар полн со бои и вкусна храна.", en: "A market full of colour and good food." } },
+  { id: "krusevo", mk: "Крушево", en: "Kruševo", line: { mk: "Највисокиот град, меѓу облаците.", en: "The highest town, up among the clouds." } },
 ];
 
 export const LESSONS = TOWNS.flatMap((t, ti) => t.lessons.map((l, li) => ({ ...l, town: t, townIndex: ti, index: li })));
@@ -28,4 +30,7 @@ export const PLACEMENT = [
   { town: 2, q: "Капата е ___. (зелен)", en: "The cap is green.", o: ["зелена", "зелен", "зелено", "зелени"] },
   { town: 2, q: "___ живееш? — Во Битола.", en: "Where do you live? — In Bitola.", o: ["Каде", "Кога", "Зошто", "Колку"] },
   { town: 2, q: "Книгата е нова. → ___ е нова.", en: "Replace ‘the book’ with a pronoun.", o: ["Таа", "Тој", "Тоа", "Тие"] },
+  { town: 3, q: "Едно јаболко, две ___.", en: "One apple, two apples.", o: ["јаболка", "јаболки", "јаболкови", "јаболко"] },
+  { town: 3, q: "Тие ___ во Струмица.", en: "They live in Strumica.", o: ["живеат", "живее", "живееме", "живееш"] },
+  { town: 3, q: "Теа е сестра на Марко. Таа е сестра ___.", en: "Tea is Marko's sister. She is his sister.", o: ["му", "ѝ", "ми", "ти"] },
 ];

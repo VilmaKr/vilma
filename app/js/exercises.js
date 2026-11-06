@@ -22,6 +22,8 @@ function head(item) {
   const pic = item.pic ? `<div class="pic" aria-hidden="true">${item.pic}</div>` : "";
   return `<span class="kind">${KIND[item.t] || t("Practice")}</span>${pic}<div>${q}${en}</div>`;
 }
+// A step's optional `note` (e.g. how to read an accent) is shown after its `why`.
+const whyOf = (item) => [item.why, item.note].filter(Boolean).map((s) => t(s)).join(" ");
 function storyBlock(st, open = true) {
   if (!st) return "";
   return `<div class="story"><span class="title">${esc(t(st.title))}</span><p class="mk-text">${esc(st.mk)}</p>
@@ -56,6 +58,7 @@ function tip(item, el, ctx) {
 function story(item, el, ctx) {
   const st = ctx.story(item.id);
   el.innerHTML = `<div class="qcard"><span class="kind">${KIND.story}</span>${item.pic ? `<div class="pic" aria-hidden="true">${item.pic}</div>` : ""}${storyBlock(st)}
+  ${item.note ? `<p class="fine">${esc(t(item.note))}</p>` : ""}
   <p class="fine">${t("Read it first. Questions about this text come next, and you can open it again.")}</p>
   <button type="button" class="btn primary wide" data-go>${t("I've read it")}</button></div>`;
   wireToggle(el);
@@ -74,7 +77,7 @@ function mc(item, el, ctx) {
     const o = opts[+b.dataset.i];
     el.querySelectorAll(".opt").forEach((x) => { x.disabled = true; if (opts[+x.dataset.i].ok) x.classList.add("is-right"); });
     if (!o.ok) b.classList.add("is-wrong");
-    ctx.answer(o.ok, { answer: t(item.o[0]), why: t(item.why) });
+    ctx.answer(o.ok, { answer: t(item.o[0]), why: whyOf(item) });
   }));
 }
 function tf(item, el, ctx) {
