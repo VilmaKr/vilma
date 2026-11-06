@@ -15,5 +15,6 @@ export interface Review {
 export const REVIEWS: Review[] = [];
 
 // Vilma's Preply profile, shown as a line under the booking buttons (no link: the profile shows other tutors).
-// Update these numbers from https://preply.com/en/tutor/5020918 now and then.
-export const PREPLY = { rating: "5/5", reviews: 10, lessons: 447 };
+// Vilma gives the new numbers once a month, read from her Preply profile (https://preply.com/en/tutor/5020918).
+// Never read that page with a script: Preply's terms forbid automated access, and Vilma's account depends on it.
+export const PREPLY = { rating: "5/5", reviews: 10, lessons: 449 };
