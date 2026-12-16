@@ -328,6 +328,22 @@ body:has(.sheet) .hp-fab,body:has(.sheet) .hp-hint{display:none}
 .tp-report{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
 .tp-report:last-child{border-bottom:0}
 .tp-report .ctx{font-size:.84rem;color:var(--muted);overflow-wrap:anywhere}
+.tp-who{all:unset;cursor:pointer;display:block;border-radius:6px}
+.tp-who:focus-visible{outline:2px solid var(--lake);outline-offset:2px}
+.tp-who small{display:block;color:var(--muted)}
+.tp-who b::before{content:"▸ ";color:var(--muted)}
+.tp-who[aria-expanded="true"] b::before{content:"▾ "}
+.tp-table tr.tp-more>td{background:var(--surface-2);padding:14px}
+/* On a phone the table scrolls sideways: the details stay in view, as wide as the screen. */
+.tp-detail{display:grid;gap:16px;position:sticky;left:14px;max-width:min(100%,calc(100vw - 92px))}
+.tp-detail h4{margin:0 0 8px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tp-facts{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0;font-size:.9rem}
+.tp-facts dt{color:var(--muted)}
+.tp-facts dd{margin:0}
+.tp-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.9rem}
+.tp-list li{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.tp-list small{display:block;color:var(--muted)}
+.tp-words{display:flex;flex-wrap:wrap;gap:6px}
 
 /* "Get the app" (js/install.js): top-bar button, steps window, party */
 .get-app{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 9px;border-radius:99px;border:1.5px solid var(--sun);background:var(--sun-soft);color:var(--ink);font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap}

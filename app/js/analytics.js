@@ -1,6 +1,7 @@
 // Visits, time spent and lessons finished, measured with PostHog (EU servers, Frankfurt).
 // Nothing is stored on the device (no cookies): a visit lasts until the page is closed. Signed-in students
 // are recognised by their account number, never their e-mail. Everything stays off while KEY is empty.
+// Vilma's own visits and tests on this computer (localhost) are never counted.
 import * as cloud from "./cloud.js";
 
 // Project key of the PostHog project "Elena": public by design, it can only send events.
@@ -17,13 +18,17 @@ function clean(v) {
   if (v && Object.getPrototypeOf(v) === Object.prototype) return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)]));
   return v;
 }
+// Set on a device once Vilma signs in there, so her visits stay uncounted even when she is signed out.
+const MUTE = "elena-teacher";
 
 let ph = null;
 const waiting = []; // events from before the library has loaded
 let who = null;
+let off = !KEY || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+try { if (localStorage.getItem(MUTE) === "1") off = true; } catch (e) { /* storage blocked */ }
 
 function send(name, props) {
-  if (!KEY) return;
+  if (off) return;
   if (ph) ph.capture(name, props);
   else if (waiting.length < 50) waiting.push([name, props]);
 }
@@ -31,16 +36,32 @@ function send(name, props) {
 export const page = (screen) => send("$pageview", clean({ $current_url: location.href, screen }));
 export const track = (name, props = {}) => send(name, props);
 
-function follow() {
-  const id = cloud.current().user?.id || null;
-  if (!ph || id === who) return;
-  if (id) ph.identify(id);
-  else if (who) ph.reset();
-  who = id;
+function mute() {
+  off = true;
+  waiting.length = 0;
+  ph?.opt_out_capturing();
+  try { localStorage.setItem(MUTE, "1"); } catch (e) { /* storage blocked: muted for this visit only */ }
 }
 
+async function follow() {
+  const id = cloud.current().user?.id || null;
+  if (off || !ph || id === who) return;
+  const before = who;
+  who = id;
+  if (id && (await cloud.client()?.rpc("is_teacher"))?.data) return mute();
+  if (id) ph.identify(id);
+  else if (before) ph.reset();
+}
+
+// Wait (at most 5 seconds) until the sign-in library knows who is here, so Vilma's first screens aren't sent.
+const settled = () => new Promise((done) => {
+  const ok = () => { const c = cloud.current(); return c.failed || c.known; };
+  let n = 0;
+  const t = setInterval(() => { if (ok() || ++n > 50) { clearInterval(t); done(); } }, 100);
+});
+
 export async function init() {
-  if (!KEY) return;
+  if (off) return;
   try {
     const { default: posthog } = await import(LIB);
     posthog.init(KEY, {
@@ -59,7 +80,9 @@ export async function init() {
   } catch (e) {
     return; // blocked or offline: the app works the same without it
   }
-  follow();
+  await settled();
+  await follow();
+  if (off) return;
   waiting.splice(0).forEach(([n, p]) => ph.capture(n, p));
   cloud.onChange(follow);
 }
