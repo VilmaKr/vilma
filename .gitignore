@@ -30,3 +30,9 @@ pnpm-debug.log*
 
 # Supabase CLI (local link state)
 supabase/.temp/
+
+# Local Worker dev state
+.wrangler/
+
+# Generated email previews (node newsletter/templates.mjs preview)
+newsletter/preview/

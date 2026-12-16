@@ -1,0 +1,85 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "elena-app",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8000",
+        "--directory",
+        "app"
+      ],
+      "port": 8000
+    },
+    {
+      "name": "elena-app-8002",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8002",
+        "--directory",
+        "app"
+      ],
+      "port": 8002,
+      "autoPort": false
+    },
+    {
+      "name": "elena-app-8003",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8003",
+        "--directory",
+        "app"
+      ],
+      "port": 8003,
+      "autoPort": false
+    },
+    {
+      "name": "site-vitrine",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4330",
+        "--directory",
+        "site/dist"
+      ],
+      "port": 4330,
+      "autoPort": false
+    },
+    {
+      "name": "elena-install-test",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8010",
+        "--directory",
+        "C:/Users/Vilma/AppData/Local/Temp/claude/C--Users-Vilma-OneDrive-Documents-Repository-vilma/0c72c5eb-cb54-4de0-82ac-706057155f28/scratchpad/wt/app"
+      ],
+      "port": 8010,
+      "autoPort": false
+    },
+    {
+      "name": "site-worker",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": ["/c", "cd site-hosting && npx cf dev --port 8790"],
+      "port": 8790,
+      "autoPort": false
+    },
+    {
+      "name": "stats-clean-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "C:/Users/Vilma/AppData/Local/Temp/claude/5443d045ddaca741/80abb874-d2d5-4b48-b6fe-331ac7feb783/scratchpad/fix/server.cjs"
+      ],
+      "port": 8020,
+      "autoPort": false
+    }
+  ]
+}
