@@ -89,6 +89,29 @@
     "text": "Prenota una prima lezione gratuita per parlare dei tuoi obiettivi.",
     "cta": "Scegli un orario"
   },
+  "newsletter": {
+    "eyebrow": "Gratis · ogni martedì",
+    "title": "Una parola macedone, ogni martedì",
+    "text": "Non è ancora il momento per le lezioni? Ricevi una parola o un'espressione a settimana, come si pronuncia e una frase vera da usare. Si legge in 2 minuti.",
+    "langNote": "Le email sono in inglese.",
+    "name": "Nome (facoltativo)",
+    "email": "Email",
+    "button": "Mandami la mia prima parola",
+    "note": "Solo per questa newsletter. Conto aperture e clic per migliorarla. Ti disiscrivi con un clic. <a href=\"{privacy}\">Privacy</a>",
+    "sending": "Invio…",
+    "done": "Quasi fatto! Controlla la tua casella di posta e clicca sul link per confermare.",
+    "error": "Qualcosa è andato storto. Riprova tra un momento.",
+    "invalid": "Controlla il tuo indirizzo email.",
+    "cardLabel": "La parola della settimana",
+    "cardMeaning": "Dai! Andiamo!",
+    "cardExample": "Andiamo a prendere un caffè!"
+  },
+  "newsletterThanks": {
+    "title": "Ci sei! Добредојде!",
+    "text": "La tua prima parola macedone sta arrivando nella tua casella di posta. Se tra qualche minuto non la vedi, guarda nello spam o nella scheda Promozioni.",
+    "app": "Esercitati subito con l'app Elena",
+    "home": "Torna alla pagina iniziale"
+  },
   "footer": {
     "privacy": "Privacy",
     "contact": "Contatti"
@@ -100,11 +123,12 @@
     "sections": [
       { "title": "Chi è responsabile", "text": "Vilma Krstevska, insegnante di macedone. Per qualsiasi domanda sui tuoi dati, scrivi a <a href=\"mailto:krstevska.vilma95@gmail.com\">krstevska.vilma95@gmail.com</a>." },
       { "title": "Statistiche delle visite", "text": "Per capire come viene usato il sito, contiamo le visite con PostHog, su server nell'Unione europea (Germania): le pagine aperte, la lingua scelta e i clic sui pulsanti di prenotazione e dell'app. Il tuo indirizzo internet viene cancellato e per questo non viene salvato nulla sul tuo dispositivo. Conserviamo questi dati per un anno al massimo." },
+      { "title": "Newsletter", "text": "Se ti iscrivi alla parola della settimana, il tuo indirizzo email e il tuo nome (se lo indichi) sono conservati da Brevo, un servizio di email con sede in Francia, su server nell'Unione europea. Servono solo per inviarti la newsletter. Per capire se le email sono utili, Brevo conta le aperture e i clic sui link. Puoi disiscriverti con un clic in fondo a ogni email, oppure chiederci di cancellare il tuo indirizzo." },
       { "title": "La lingua che scegli", "text": "Se scegli una lingua con il pulsante della bandiera, il tuo browser la ricorda, così la prossima volta il sito si apre in quella lingua. Questa scelta resta sul tuo dispositivo e non ci viene mai inviata." },
       { "title": "Altri servizi", "text": "Il sito è ospitato da Cloudflare e il codice delle statistiche è fornito da jsDelivr. Quando prenoti una lezione, lasci questo sito per Google Calendar, che ha la sua informativa sulla privacy. Come per qualsiasi sito, questi servizi vedono l'indirizzo internet del tuo dispositivo quando il tuo browser li contatta." },
       { "title": "I tuoi diritti", "text": "Puoi chiedere quali dati abbiamo su di te, o chiederne la cancellazione, scrivendo all'indirizzo qui sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali o all'autorità del tuo paese." }
     ],
-    "updated": "Ultimo aggiornamento: 27 ottobre 2026"
+    "updated": "Ultimo aggiornamento: 16 novembre 2026"
   },
   "notFound": {
     "title": "Pagina non trovata",

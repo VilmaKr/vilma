@@ -1,0 +1,9 @@
+{
+  "listId": 3,
+  "templates": {
+    "confirm": 1,
+    "welcome1": 2,
+    "welcome2": 3,
+    "welcome3": 4
+  }
+}

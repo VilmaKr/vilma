@@ -10,8 +10,10 @@ interface Props {
   description: string;
   // The page after the language, e.g. "" for the home page or "privacy/".
   page?: string;
+  // Pages Google should not list (e.g. the "thanks" page after a newsletter sign-up).
+  noindex?: boolean;
 }
-const { lang, title, description, page = "" } = Astro.props;
+const { lang, title, description, page = "", noindex = false } = Astro.props;
 const site = Astro.site!;
 const url = (code: string) => new URL(`/${code}/${page}`, site).href;
 ---
@@ -23,6 +25,7 @@ const url = (code: string) => new URL(`/${code}/${page}`, site).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url(lang)} />
     {LANGUAGES.map((l) => <link rel="alternate" hreflang={l.code} href={url(l.code)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(page ? `/en/${page}` : "/", site).href} />

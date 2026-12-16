@@ -89,6 +89,29 @@
     "text": "Book a free first lesson to talk about your goals.",
     "cta": "Pick a time"
   },
+  "newsletter": {
+    "eyebrow": "Free · every Tuesday",
+    "title": "A Macedonian word, every Tuesday",
+    "text": "Not the right time for lessons yet? Get one word or expression a week, how to say it, and a real sentence you can use. A 2-minute read.",
+    "langNote": "",
+    "name": "First name (optional)",
+    "email": "Email",
+    "button": "Send me my first word",
+    "note": "Only for this newsletter. I count opens and clicks to make it better. Unsubscribe in one click. <a href=\"{privacy}\">Privacy</a>",
+    "sending": "Sending…",
+    "done": "Almost there! Check your inbox and click the link to confirm.",
+    "error": "Something went wrong. Please try again in a moment.",
+    "invalid": "Please check your email address.",
+    "cardLabel": "Word of the week",
+    "cardMeaning": "Come on! Let's go!",
+    "cardExample": "Let's go for a coffee!"
+  },
+  "newsletterThanks": {
+    "title": "You're in! Добредојде!",
+    "text": "Your first Macedonian word is on its way to your inbox. If you don't see it in a few minutes, look in your spam or Promotions folder.",
+    "app": "Practise now with the Elena app",
+    "home": "Back to the home page"
+  },
   "footer": {
     "privacy": "Privacy",
     "contact": "Contact"
@@ -100,11 +123,12 @@
     "sections": [
       { "title": "Who is responsible", "text": "Vilma Krstevska, Macedonian teacher. For any question about your data, write to <a href=\"mailto:krstevska.vilma95@gmail.com\">krstevska.vilma95@gmail.com</a>." },
       { "title": "Visit statistics", "text": "To understand how the site is used, we count visits with PostHog, on servers in the European Union (Germany): the pages opened, the language chosen, and clicks on the booking and app buttons. Your internet address is removed and nothing is stored on your device for this. We keep this data for up to one year." },
+      { "title": "Newsletter", "text": "If you sign up for the weekly word, your email address and your first name (if you give it) are kept by Brevo, an email service based in France, on servers in the European Union. They are used only to send you the newsletter. To know if the emails are useful, Brevo counts when they are opened and which links are clicked. You can unsubscribe in one click at the bottom of every email, or ask us to delete your address." },
       { "title": "Your language choice", "text": "If you choose a language with the flag button, your browser remembers it, so the site opens in that language next time. This choice stays on your device and is never sent to us." },
       { "title": "Other services", "text": "The site is hosted by Cloudflare, and the statistics code is delivered by jsDelivr. When you book a lesson, you leave this site for Google Calendar, which has its own privacy policy. Like any website, these services see your device's internet address when your browser contacts them." },
       { "title": "Your rights", "text": "You can ask what we know about you, or ask us to delete it, by writing to the address above. You can also complain to your data protection authority." }
     ],
-    "updated": "Last updated: 27 October 2026"
+    "updated": "Last updated: 16 November 2026"
   },
   "notFound": {
     "title": "Page not found",

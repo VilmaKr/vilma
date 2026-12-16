@@ -1,0 +1,62 @@
+---
+// Opens when someone clicks "Yes, send me my Macedonian word" in the confirmation email (Brevo double opt-in).
+import Layout from "../../../layouts/Layout.astro";
+import { APP_URL, LANGUAGES, texts, type Language } from "../../../i18n";
+
+export function getStaticPaths() {
+  return LANGUAGES.map((l) => ({ params: { lang: l.code } }));
+}
+
+const lang = Astro.params.lang as Language;
+const t = texts(lang).newsletterThanks;
+---
+
+<Layout lang={lang} title={`${t.title} · Macedonian with Vilma`} description={t.text} page="newsletter/thanks/" noindex>
+  <section class="wrap thanks">
+    <div class="sun" aria-hidden="true"></div>
+    <h1 class="title">{t.title}</h1>
+    <p class="text">{t.text}</p>
+    <div class="actions">
+      <a class="btn btn-red" href={APP_URL} data-track="app_clicked" data-place="newsletter-thanks">{t.app}</a>
+      <a class="btn btn-outline" href={`/${lang}/`}>{t.home}</a>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { track } from "../../../scripts/analytics";
+  track("newsletter_confirmed");
+</script>
+
+<style>
+  .thanks {
+    max-width: 720px;
+    padding-block: 88px 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    position: relative;
+  }
+  .sun {
+    width: 72px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--sun);
+  }
+  h1 {
+    font-size: clamp(34px, 5vw, 52px);
+  }
+  .text {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+</style>

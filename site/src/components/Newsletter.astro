@@ -1,0 +1,270 @@
+---
+// "A Macedonian word, every Tuesday": the newsletter sign-up form.
+// The form is sent to /api/newsletter (the site's Worker), which adds the person to Brevo
+// with a confirmation email (double opt-in). No cookie, no Brevo script on the page.
+import { texts, type Language } from "../i18n";
+
+interface Props {
+  lang: Language;
+  place: string; // where the form is on the page, for the statistics
+}
+const { lang, place } = Astro.props;
+const t = texts(lang).newsletter;
+const note = t.note.replace("{privacy}", `/${lang}/privacy/`);
+---
+
+<section class="wrap nl-wrap" id="newsletter">
+  <div class="nl">
+    <div class="nl-text">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2 class="title">{t.title}</h2>
+      <p class="nl-lead">
+        {t.text}
+        {t.langNote && <span class="lang-note"> {t.langNote}</span>}
+      </p>
+
+      <form
+        class="nl-form"
+        method="post"
+        action="/api/newsletter"
+        novalidate
+        data-place={place}
+        data-sending={t.sending}
+        data-done={t.done}
+        data-error={t.error}
+        data-invalid={t.invalid}
+      >
+        <input type="hidden" name="lang" value={lang} />
+        <!-- Left empty by people; robots fill it in and are ignored. -->
+        <label class="trap" aria-hidden="true">
+          Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+        </label>
+        <div class="fields">
+          <label class="field">
+            <span class="visually-hidden">{t.name}</span>
+            <input type="text" name="firstName" placeholder={t.name} autocomplete="given-name" maxlength="60" />
+          </label>
+          <label class="field">
+            <span class="visually-hidden">{t.email}</span>
+            <input type="email" name="email" placeholder={t.email} autocomplete="email" required maxlength="200" />
+          </label>
+          <button type="submit" class="btn btn-red">{t.button}</button>
+        </div>
+        <p class="status" role="status" aria-live="polite"></p>
+        <p class="small" set:html={note} />
+      </form>
+    </div>
+
+    <div class="word-card" aria-hidden="true">
+      <span class="card-label">{t.cardLabel}</span>
+      <span class="word" lang="mk">Ајде!</span>
+      <span class="say">AY-de</span>
+      <span class="meaning">{t.cardMeaning}</span>
+      <span class="example"><span lang="mk">Ајде на кафе!</span> — {t.cardExample}</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { track } from "../scripts/analytics";
+
+  for (const form of document.querySelectorAll<HTMLFormElement>(".nl-form")) {
+    const status = form.querySelector<HTMLElement>(".status")!;
+    const button = form.querySelector<HTMLButtonElement>("button")!;
+    const say = (text: string, kind: "ok" | "bad" | "") => {
+      status.textContent = text;
+      status.dataset.kind = kind;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const email = (data.email || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        say(form.dataset.invalid!, "bad");
+        form.querySelector<HTMLInputElement>('[name="email"]')!.focus();
+        return;
+      }
+      button.disabled = true;
+      say(form.dataset.sending!, "");
+      try {
+        const res = await fetch(form.action, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...data, email }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        say(form.dataset.done!, "ok");
+        form.querySelector(".fields")!.setAttribute("hidden", "");
+        track("newsletter_signup", { place: form.dataset.place });
+      } catch {
+        say(form.dataset.error!, "bad");
+        button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .nl-wrap {
+    padding-bottom: 88px;
+  }
+  .nl {
+    background: var(--sun-soft);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 56px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 40px;
+  }
+  .nl-text {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .nl h2.title {
+    font-size: clamp(28px, 3.6vw, 40px);
+  }
+  .nl-lead {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 560px;
+  }
+  .lang-note {
+    font-style: italic;
+  }
+
+  .nl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .fields[hidden] {
+    display: none;
+  }
+  .field {
+    flex: 1 1 180px;
+    min-width: 0;
+  }
+  .field input {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--white);
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+  }
+  .field input:focus {
+    border-color: var(--ink);
+    outline: none;
+  }
+  .nl-form button {
+    flex: 1 1 100%;
+    border: 0;
+    cursor: pointer;
+  }
+  .nl-form button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .status {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .status:empty {
+    display: none;
+  }
+  .status[data-kind="ok"] {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .status[data-kind="bad"] {
+    color: var(--red-text);
+  }
+  .small {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted-2);
+  }
+  .trap {
+    position: absolute;
+    left: -9999px;
+  }
+
+  /* The sample word, like a little postcard. */
+  .word-card {
+    flex: 0 1 300px;
+    margin-inline: auto;
+    padding: 28px;
+    border-radius: 22px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 30px rgba(31, 26, 23, 0.08);
+    transform: rotate(2deg);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-label {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--sun);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .word {
+    margin-top: 8px;
+    font-family: var(--font-title);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--red);
+  }
+  .say {
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    color: var(--muted-2);
+  }
+  .meaning {
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .example {
+    padding-top: 12px;
+    border-top: 1px dashed var(--line-2);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  @media (min-width: 720px) {
+    .nl-form button {
+      flex: 0 1 auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .word-card {
+      transform: none;
+    }
+  }
+</style>
