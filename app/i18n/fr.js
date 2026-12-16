@@ -1001,5 +1001,19 @@ export default {
  "Careful with the accent: ѝ means ‘her’ or ‘to her’, и means ‘and’. You say them the same way: the accent is only there in writing, to tell them apart.": "Attention à l'accent : ѝ veut dire « son, sa (à elle) » ou « à elle », и veut dire « et ». Ils se prononcent pareil : l'accent sert seulement à l'écrit, pour ne pas les confondre.",
  "Careful with the accent: сѐ means ‘everything’, се (as in се викам, тие се) is another word. You say them the same way: the accent is only there in writing, to tell them apart.": "Attention à l'accent : сѐ veut dire « tout », се (comme dans се викам, тие се) est un autre mot. Ils se prononcent pareil : l'accent sert seulement à l'écrit, pour ne pas les confondre.",
  "everything": "tout",
- "There's everything here.": "Ici, il y a de tout."
+ "There's everything here.": "Ici, il y a de tout.",
+ "Next lesson": "Leçon suivante",
+ "Create a free account to keep your progress: your suns, words and reviews follow you on every device. It takes a few seconds, no password needed.": "Crée un compte gratuit pour garder ta progression : tes soleils, tes mots et tes révisions te suivent sur tous tes appareils. Ça prend quelques secondes, sans mot de passe.",
+ "Create my free account": "Créer mon compte gratuit",
+ "Or go on without an account: your progress stays in this browser.": "Ou continue sans compte : ta progression reste dans ce navigateur.",
+ "Create your free account to keep your suns and words on every device, and to review them just before you forget. It takes a few seconds, no password needed. Already have an account? Sign in the same way.": "Crée ton compte gratuit pour garder tes soleils et tes mots sur tous tes appareils, et les réviser juste avant de les oublier. Ça prend quelques secondes, sans mot de passe. Tu as déjà un compte ? Connecte-toi de la même façon.",
+ "Free · every Tuesday": "Gratuit · chaque mardi",
+ "A Macedonian word, every Tuesday": "Un mot macédonien, chaque mardi",
+ "One word or phrase a week, how to say it and a real sentence to use. A 2-minute read.": "Un mot ou une expression par semaine, sa prononciation et une vraie phrase à utiliser. 2 minutes de lecture.",
+ "The e-mails are in English.": "Les e-mails sont en anglais.",
+ "First name (optional)": "Prénom (facultatif)",
+ "Send me my first word": "Envoie-moi mon premier mot",
+ "Only for this newsletter. Unsubscribe in one click. <a href=\"privacy.html#newsletter\">Privacy policy</a>": "Uniquement pour cette newsletter. Désinscription en un clic. <a href=\"privacy.html#newsletter\">Confidentialité</a>",
+ "Almost done! Open your inbox and click the link to confirm.": "Presque fini ! Ouvre ta boîte mail et clique sur le lien pour confirmer.",
+ "Something went wrong. Please try again in a moment.": "Un problème est survenu. Réessaie dans un instant."
 };

@@ -13,10 +13,12 @@ import { TOWNS, COMING, LESSONS, lessonById, PLACEMENT } from "../content/course
 
 const view = document.getElementById("view");
 
-// Sign-in wall. "after-first-lesson": visitors try the level test and their first lesson, then must
+// Sign-in wall. "lessons-free": every lesson can be taken without an account; the free account is offered
+// at the end of the first lesson (to keep the progress on every device) and is needed for the review and
+// the notebook. "after-first-lesson": visitors try the level test and their first lesson, then must
 // create an account to go on. "entry": an account is needed before anything. When the sign-in service
 // can't be reached (offline), nobody is locked out.
-const WALL = "after-first-lesson";
+const WALL = "lessons-free";
 const freeLesson = () => WALL === "entry" ? null : LESSONS.find((l) => l.townIndex === store.get().startTown && l.index === 0);
 const triedFree = () => !!Object.values(store.get().lessons).some((l) => l.done);
 function walled(name, arg) {
@@ -24,6 +26,7 @@ function walled(name, arg) {
   if (c.user || c.failed || name === "account") return false;
   if (WALL === "entry") return true;
   if (name === "test") return false;
+  if (WALL === "lessons-free" && (name === "lesson" || name === "")) return false;
   if (name === "lesson") return triedFree() || arg !== freeLesson()?.id;
   if (name === "") return triedFree();
   return true; // review, notebook
@@ -212,13 +215,28 @@ function run(L, opts = {}) {
       window.scrollTo(0, 0);
       return account();
     }
+    // The next lesson always comes first. A visitor's first lesson (no account yet): the free account and the
+    // newsletter are offered under it, never in its way. After later lessons, visitors only see where their
+    // progress is saved.
+    const c = cloud.current();
+    const visitor = !c.user;
+    const firstVisit = visitor && WALL === "lessons-free" && Object.values(store.get().lessons).filter((l) => l.done).length === 1;
     view.innerHTML = `<div class="result"><div class="elena">${elena("cheer")}</div><p class="eyebrow">${esc(t("{town} · lesson complete", { town: t(L.town.en) }))}</p><h1>${suns === 3 ? "Браво! Одлично!" : suns === 2 ? "Многу добро!" : "Добро е!"}</h1>
       <div class="bigsuns">${sunsHTML(suns)}</div><p class="muted">${t("{n} of {total} right on the first try.", { n: firstRight, total: scoredTotal })}</p></div>
       <div class="stack">
+        ${nl ? `<a class="btn primary wide big" id="next-lesson" href="#/lesson/${nl.id}">${t("Next lesson")} · ${esc(nl.mk)}</a>` : ""}
+        ${firstVisit && !c.failed ? signupCard() : ""}
+        ${firstVisit ? newsletterCard() : ""}
         ${newWords.length ? `<div class="card"><h3>${t("New words in your notebook")}</h3><div class="wordgrid">${newWords.map((w) => `<div class="item"><span><b>${esc(w.mk)}</b><br><small>${esc(t(w.en))}</small></span><span aria-hidden="true">${w.pic || ""}</span></div>`).join("")}</div>
         <p class="fine">${t("They'll come back tomorrow in your review, then less and less often as you remember them.")}</p></div>` : ""}
-        <div class="row">${nl ? `<a class="btn primary" href="#/lesson/${nl.id}">${t("Next:")} ${esc(nl.mk)}</a>` : ""}<a class="btn" href="#/">${t("Back to the journey")}</a>${suns < 3 ? `<a class="btn ghost" href="#/lesson/${L.id}">${t("Try again for 3 suns")}</a>` : ""}</div>
+        <div class="row"><a class="btn" href="#/">${t("Back to the journey")}</a>${suns < 3 ? `<a class="btn ghost" href="#/lesson/${L.id}">${t("Try again for 3 suns")}</a>` : ""}</div>
+        ${visitor && !firstVisit ? `<p class="fine">${savedLine()}</p>` : ""}
       </div>`;
+    document.getElementById("next-lesson")?.addEventListener("click", () => stats.track("next_lesson_clicked", { lesson: L.id, next: nl.id }));
+    if (firstVisit) {
+      stats.track("newsletter_prompt_shown", { from: "first lesson" });
+      newsletterForm("app-first-lesson");
+    }
   };
 
   show();
@@ -285,6 +303,46 @@ function savedLine() {
   if (c.user) return t("Your progress is saved to your account ({email}).", { email: esc(c.user.email || t("signed in")) });
   return t('Your progress is saved in this browser only. <a href="#/account">Sign in</a> to keep it on every device.');
 }
+// Under a visitor's first lesson: the free account, without pressure (the next lesson stays first).
+const signupCard = () => `<div class="card">${talk("cheer", "Зачувај го напредокот!", "Create a free account to keep your progress: your suns, words and reviews follow you on every device. It takes a few seconds, no password needed.")}
+  <div class="row"><a class="btn" href="#/account">${t("Create my free account")}</a></div>
+  <p class="fine">${t("Or go on without an account: your progress stays in this browser.")}</p></div>`;
+
+// "A Macedonian word, every Tuesday": the same newsletter as on the site, sent through the site's Worker
+// to Brevo, with a confirmation e-mail (people join only after clicking the link in it).
+const NEWSLETTER = "https://macedonianwithvilma.com/api/newsletter";
+const newsletterCard = () => `<div class="card"><p class="eyebrow">${t("Free · every Tuesday")}</p><h3>${t("A Macedonian word, every Tuesday")}</h3>
+  <p class="muted">${t("One word or phrase a week, how to say it and a real sentence to use. A 2-minute read.")}${i18n.lang === "en" ? "" : " " + t("The e-mails are in English.")}</p>
+  <form class="stack" id="nl-form" novalidate>
+    <label class="trap" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <input class="search" name="firstName" type="text" autocomplete="given-name" maxlength="60" placeholder="${t("First name (optional)")}" aria-label="${t("First name (optional)")}">
+    <input class="search" name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" placeholder="${t("Your e-mail")}" aria-label="${t("Your e-mail")}" required>
+    <button type="submit" class="btn wide">${t("Send me my first word")}</button>
+    <p class="fine" id="nl-msg" role="status">${t('Only for this newsletter. Unsubscribe in one click. <a href="privacy.html#newsletter">Privacy policy</a>')}</p>
+  </form></div>`;
+function newsletterForm(place) {
+  const form = document.getElementById("nl-form");
+  if (!form) return;
+  const msg = document.getElementById("nl-msg"), btn = form.querySelector("button");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    const email = String(data.email || "").trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = t("Please write your full e-mail address, like name@example.com."); form.elements.email.focus(); return; }
+    btn.disabled = true; msg.textContent = t("Sending…");
+    try {
+      const res = await fetch(NEWSLETTER, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, email, lang: i18n.lang, place }) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.querySelectorAll("input, button").forEach((el) => (el.style.display = "none"));
+      msg.textContent = t("Almost done! Open your inbox and click the link to confirm.");
+      stats.track("newsletter_signup", { place });
+    } catch (err) {
+      msg.textContent = t("Something went wrong. Please try again in a moment.");
+      btn.disabled = false;
+    }
+  });
+}
+
 let sentTo = null; // e-mail the sign-in link was just sent to
 let signupTop = ""; // the lesson result shown above the sign-up buttons, right after the free lesson
 function account() {
@@ -329,7 +387,9 @@ function account() {
   }
   const typed = document.getElementById("mail")?.value || "";
   const err = c.linkError ? t("This sign-in link has expired or was already used. Ask for a new one below.") : "";
-  const hello = triedFree()
+  const hello = triedFree() && WALL === "lessons-free"
+    ? talk("cheer", "Зачувај го напредокот!", "Create your free account to keep your suns and words on every device, and to review them just before you forget. It takes a few seconds, no password needed. Already have an account? Sign in the same way.")
+    : triedFree()
     ? talk("cheer", "Браво! Продолжи со мене!", "Well done! Create your free account to keep your suns and words and go on with the journey. It takes a few seconds, no password needed. Already have an account? Sign in the same way.")
     : talk("wave", "Здраво! Јас сум Елена.", "Hi! I'm Elena. Create your free account to learn Macedonian with me: your suns, words and reviews follow you on every device. No password needed. Already have an account? Sign in the same way.");
   view.innerHTML = `<div class="stack" style="margin-top:16px">${signupTop}<div class="card">${hello}

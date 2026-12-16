@@ -3,6 +3,7 @@
 //
 // POST /api/newsletter — the "A Macedonian word, every Tuesday" form. Sends the person to Brevo with
 // a confirmation email (double opt-in): they join the list only after clicking the link in it.
+// The Elena app (app.macedonianwithvilma.com) offers the same form after the first lesson.
 //
 // Once a week it also asks Brevo for the account details, because Brevo turns off a key that is
 // not used for 90 days (quiet weeks without sign-ups would otherwise break the form).
@@ -14,14 +15,41 @@ interface Env {
 }
 
 const LANGS = ["en", "fr", "it", "mk"];
-const HOSTS = ["macedonianwithvilma.com", "www.macedonianwithvilma.com", "localhost", "127.0.0.1"];
+const HOSTS = [
+  "macedonianwithvilma.com",
+  "www.macedonianwithvilma.com",
+  "app.macedonianwithvilma.com",
+  "localhost",
+  "127.0.0.1",
+];
 const SITE = "https://macedonianwithvilma.com";
 const EMAIL = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
 
-const json = (status: number, body: unknown) =>
+const hostOf = (origin: string) => {
+  try {
+    return new URL(origin).hostname;
+  } catch {
+    return "";
+  }
+};
+
+// The Elena app is on another address: the browser first asks (OPTIONS) whether it may send the form,
+// and only lets the app read the answer when these headers name the app's address.
+const corsHeaders = (origin: string): Record<string, string> =>
+  HOSTS.includes(hostOf(origin))
+    ? {
+        "access-control-allow-origin": origin,
+        "access-control-allow-methods": "POST",
+        "access-control-allow-headers": "content-type",
+        "access-control-max-age": "86400",
+        vary: "origin",
+      }
+    : {};
+
+const json = (status: number, body: unknown, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra },
   });
 
 function brevoApi(env: Env, path: string, init: RequestInit = {}) {
@@ -36,33 +64,32 @@ function brevoApi(env: Env, path: string, init: RequestInit = {}) {
 }
 
 async function newsletter(request: Request, env: Env): Promise<Response> {
-  if (request.method !== "POST") return json(405, { error: "method" });
-
-  // Only the site's own pages may use the form (and local tests: the local server rewrites the
-  // origin to http://macedonianwithvilma.com, so only the host name is compared).
   const origin = request.headers.get("origin") ?? "";
-  let host = "";
-  try {
-    host = new URL(origin).hostname;
-  } catch {}
-  if (!HOSTS.includes(host)) {
+  const cors = corsHeaders(origin);
+  const reply = (status: number, body: unknown) => json(status, body, cors);
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  if (request.method !== "POST") return reply(405, { error: "method" });
+
+  // Only the site's own pages and the Elena app may use the form (and local tests: the local server
+  // rewrites the origin to http://macedonianwithvilma.com, so only the host name is compared).
+  if (!HOSTS.includes(hostOf(origin))) {
     console.warn("Sign-up refused, unknown origin:", origin);
-    return json(403, { error: "origin" });
+    return reply(403, { error: "origin" });
   }
 
   let data: Record<string, unknown>;
   try {
     data = await request.json();
   } catch {
-    return json(400, { error: "body" });
+    return reply(400, { error: "body" });
   }
   const text = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
   // The hidden "website" field: people never see it, robots fill it in. Pretend it worked.
-  if (text(data.website, 200)) return json(200, { ok: true });
+  if (text(data.website, 200)) return reply(200, { ok: true });
 
   const email = text(data.email, 254).toLowerCase();
-  if (!EMAIL.test(email)) return json(400, { error: "email" });
+  if (!EMAIL.test(email)) return reply(400, { error: "email" });
   const firstName = text(data.firstName, 60).replace(/[<>{}]/g, "");
   const lang = LANGS.includes(text(data.lang, 2)) ? text(data.lang, 2) : "en";
   const place = text(data.place, 30).replace(/[^a-z0-9-]/gi, "") || "home";
@@ -77,10 +104,10 @@ async function newsletter(request: Request, env: Env): Promise<Response> {
       redirectionUrl: `${SITE}/${lang}/newsletter/thanks/`,
     }),
   });
-  if (res.ok) return json(200, { ok: true });
+  if (res.ok) return reply(200, { ok: true });
 
   console.error("Brevo refused the sign-up", res.status, await res.text());
-  return json(502, { error: "brevo" });
+  return reply(502, { error: "brevo" });
 }
 
 export default {
