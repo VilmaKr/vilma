@@ -1,0 +1,313 @@
+---
+// "The Macedonian alphabet": a page people find on Google, that leads to lesson 1 in the Elena app.
+import Layout from "../../layouts/Layout.astro";
+import Newsletter from "../../components/Newsletter.astro";
+import { APP_URL, BOOKING_URL, LANGUAGES, texts, type Language } from "../../i18n";
+import { LETTERS, LOOKALIKES, NEW_SOUNDS, VOWELS, letter } from "../../alphabet";
+
+export function getStaticPaths() {
+  return LANGUAGES.map((l) => ({ params: { lang: l.code } }));
+}
+
+const lang = Astro.params.lang as Language;
+const t = texts(lang).alphabet;
+const say = (lower: string) => t.say[lower as keyof typeof t.say];
+const meaning = (l: (typeof LETTERS)[number]) => (lang === "mk" ? "" : l.meaning[lang]);
+const groups = [
+  { ...t.vowels, letters: VOWELS },
+  { ...t.lookalikes, letters: LOOKALIKES },
+  { ...t.sounds, letters: NEW_SOUNDS },
+];
+const lesson1 = `${APP_URL}/#/lesson/skopje-1`;
+const arrow = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+---
+
+<Layout lang={lang} title={`${t.metaTitle} · Macedonian with Vilma`} description={t.description} page="alphabet/">
+  <article>
+    <header class="wrap top">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h1 class="title">{t.title}</h1>
+      <p class="lead">{t.intro}</p>
+    </header>
+
+    <section class="wrap" aria-labelledby="letters">
+      <h2 class="title" id="letters">{t.lettersTitle}</h2>
+      <p class="note">{t.lettersNote}</p>
+      <ol class="letters">
+        {
+          LETTERS.map((l) => (
+            <li>
+              <span class="glyph" lang="mk">{l.upper + l.lower}</span>
+              <span class="latin">{l.latin}</span>
+              <span class="sample" lang="mk">{l.word}</span>
+              {meaning(l) && <span class="gloss">{meaning(l)}</span>}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="wrap" aria-labelledby="tips">
+      <h2 class="title" id="tips">{t.tipsTitle}</h2>
+      <div class="groups">
+        {
+          groups.map((g) => (
+            <div class="group">
+              <h3>{g.title}</h3>
+              <p>{g.text}</p>
+              <dl>
+                {g.letters.map((lower) => (
+                  <div>
+                    <dt lang="mk">{`${letter(lower).upper} ${lower}`}</dt>
+                    <dd>{say(lower)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="wrap try">
+      <div class="try-box">
+        <div>
+          <h2 class="title">{t.cta.title}</h2>
+          <p>{t.cta.text}</p>
+        </div>
+        <div class="try-actions">
+          <a class="btn go" href={lesson1} data-track="app_clicked" data-place="alphabet">
+            {t.cta.button}<Fragment set:html={arrow} />
+          </a>
+          <a class="book" href={BOOKING_URL} data-track="booking_clicked" data-place="alphabet">{t.cta.book}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap faq" aria-labelledby="faq">
+      <h2 class="title" id="faq">{t.faqTitle}</h2>
+      {
+        t.faq.map((f) => (
+          <div class="qa">
+            <h3>{f.q}</h3>
+            <p>{f.a}</p>
+          </div>
+        ))
+      }
+    </section>
+  </article>
+
+  <Newsletter lang={lang} place="alphabet" />
+</Layout>
+
+<style>
+  section.wrap {
+    padding-bottom: 64px;
+  }
+  .top {
+    max-width: 820px;
+    margin-inline: auto;
+    padding-block: 64px 48px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+  h1 {
+    font-size: clamp(34px, 5.4vw, 56px);
+  }
+  .lead {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 640px;
+  }
+  h2.title {
+    font-size: clamp(26px, 3.4vw, 36px);
+  }
+  .note {
+    margin: 8px 0 24px;
+    font-size: 16px;
+    color: var(--muted);
+  }
+
+  /* The 31 letters: as many tiles per row as fit. */
+  .letters {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 12px;
+  }
+  .letters li {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+  }
+  .glyph {
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .latin {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--red-text);
+    margin-bottom: 8px;
+  }
+  .sample {
+    font-size: 17px;
+    font-weight: 500;
+  }
+  .gloss {
+    font-size: 13px;
+    color: var(--muted-2);
+  }
+
+  /* What to watch out for: three cards side by side, one under the other on a phone. */
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .group {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+  }
+  .group h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .group > p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  dl {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  dl div {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  dt {
+    flex: 0 0 52px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 20px;
+  }
+  dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+
+  /* Lesson 1 in the app, and a lesson with Vilma. */
+  .try-box {
+    background: var(--red);
+    color: var(--white);
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 48px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .try-box > div:first-child {
+    flex: 1 1 380px;
+    min-width: 0;
+  }
+  .try-box h2.title {
+    color: var(--white);
+  }
+  .try-box p {
+    margin: 10px 0 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #ffe9e3;
+    max-width: 560px;
+  }
+  .try-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .go {
+    background: var(--sun);
+    color: var(--ink);
+  }
+  .go:hover {
+    background: var(--white);
+    color: var(--ink);
+  }
+  .book {
+    color: var(--white);
+    font-size: 15px;
+  }
+  .book:hover {
+    color: var(--sun);
+  }
+
+  .faq {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .qa {
+    max-width: 760px;
+  }
+  .qa h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+    font-weight: 600;
+  }
+  .qa p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* On a phone: three letters per row. */
+  @media (max-width: 520px) {
+    .letters {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .letters li {
+      padding: 12px 6px 10px;
+    }
+    .glyph {
+      font-size: 28px;
+    }
+    .sample {
+      font-size: 15px;
+    }
+    .gloss {
+      font-size: 12px;
+    }
+  }
+</style>

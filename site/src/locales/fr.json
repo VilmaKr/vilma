@@ -114,7 +114,8 @@
   },
   "footer": {
     "privacy": "Confidentialité",
-    "contact": "Contact"
+    "contact": "Contact",
+    "alphabet": "L'alphabet macédonien"
   },
   "privacy": {
     "title": "Confidentialité",
@@ -129,6 +130,60 @@
       { "title": "Vos droits", "text": "Vous pouvez demander ce que nous savons de vous, ou demander que ce soit effacé, en écrivant à l'adresse ci-dessus. Vous pouvez aussi déposer une réclamation auprès de la CNIL ou de l'autorité de protection des données de votre pays." }
     ],
     "updated": "Dernière mise à jour : 16 novembre 2026"
+  },
+  "alphabet": {
+    "metaTitle": "L'alphabet macédonien : les 31 lettres et leur prononciation",
+    "description": "Les 31 lettres de l'alphabet cyrillique macédonien, comment prononcer chacune et un mot pour s'entraîner. Puis essayez la leçon gratuite sur l'alphabet dans l'app Elena.",
+    "eyebrow": "Apprendre à lire le macédonien",
+    "title": "L'alphabet macédonien : 31 lettres, une seule règle",
+    "intro": "Le macédonien s'écrit en cyrillique. Chaque lettre se lit toujours de la même façon : apprenez-les une fois, et vous pourrez lire n'importe quel mot à voix haute.",
+    "lettersTitle": "Les 31 lettres",
+    "lettersNote": "Sous chaque lettre : comment on l'écrit en lettres latines, et un mot pour s'entraîner.",
+    "tipsTitle": "Ce qui demande un peu d'attention",
+    "vowels": { "title": "5 voyelles faciles", "text": "Elles se prononcent comme en italien ou en espagnol." },
+    "lookalikes": { "title": "Les faux amis", "text": "Elles ressemblent à nos lettres, mais ne se lisent pas pareil." },
+    "sounds": { "title": "Les sons nouveaux", "text": "Prenez votre temps avec celles-ci." },
+    "say": {
+      "а": "a de « papa »",
+      "е": "è de « mère »",
+      "и": "i de « ami »",
+      "о": "o de « bol »",
+      "у": "ou de « loup »",
+      "в": "v de « vélo »",
+      "н": "n de « nez »",
+      "р": "r roulé, comme en italien",
+      "с": "s de « sel », jamais z",
+      "х": "h rauque, comme le « ch » allemand de « Bach »",
+      "ј": "y de « yoga »",
+      "ж": "j de « jour »",
+      "ч": "tch de « tchèque »",
+      "ш": "ch de « chat »",
+      "ц": "ts de « tsar »",
+      "џ": "dj de « djembé »",
+      "ѕ": "dz : un « d » et un « z » collés",
+      "љ": "l mouillé, comme « lli » dans « million »",
+      "њ": "gn de « montagne »",
+      "ќ": "k mouillé, entre « k » et « tch »",
+      "ѓ": "g mouillé, entre « g » et « dj »"
+    },
+    "cta": {
+      "title": "Essayez la leçon 1 gratuitement",
+      "text": "L'alphabet en 12 minutes avec Elena, dans l'app : de petits exercices pour lire vos premiers panneaux à l'aéroport de Skopje.",
+      "button": "Commencer la leçon 1",
+      "book": "Ou lisez à voix haute avec moi pendant un premier cours gratuit"
+    },
+    "faqTitle": "Les questions qu'on me pose",
+    "faq": [
+      { "q": "Combien de lettres compte l'alphabet macédonien ?", "a": "31 : 5 voyelles et 26 consonnes. Chaque lettre correspond à un seul son, et chaque son à une seule lettre." },
+      { "q": "Est-ce le même alphabet que le russe ou le serbe ?", "a": "C'est aussi du cyrillique, mais pas tout à fait le même. Il est très proche du serbe : le macédonien a Ѓ et Ќ là où le serbe a Ђ et Ћ, plus Ѕ, qui n'existe qu'en macédonien. Le russe a des lettres que le macédonien n'utilise pas, comme Я, Ю ou Щ, et il n'a ni Ј, ni Љ, Њ, Џ, Ѓ, Ќ ou Ѕ." },
+      { "q": "Comment écrire en cyrillique sur mon téléphone ?", "a": "Ajoutez le clavier « macédonien » dans les réglages de votre téléphone ou de votre ordinateur. Dans l'app Elena, des boutons avec les lettres apparaissent aussi sous les questions à écrire." }
+    ],
+    "home": {
+      "eyebrow": "Premier pas",
+      "title": "Commencez par l'alphabet",
+      "text": "Les 31 lettres, comment prononcer chacune, et un mot pour s'entraîner. Chaque lettre se lit toujours pareil.",
+      "link": "Voir l'alphabet"
+    }
   },
   "notFound": {
     "title": "Page introuvable",
