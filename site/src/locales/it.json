@@ -122,13 +122,13 @@
     "intro": "Questo sito presenta le lezioni di macedone di Vilma. Non ha pubblicità, non usa cookie e non mostra banner sui cookie.",
     "sections": [
       { "title": "Chi è responsabile", "text": "Vilma Krstevska, insegnante di macedone. Per qualsiasi domanda sui tuoi dati, scrivi a <a href=\"mailto:krstevska.vilma95@gmail.com\">krstevska.vilma95@gmail.com</a>." },
-      { "title": "Statistiche delle visite", "text": "Per capire come viene usato il sito, contiamo le visite con PostHog, su server nell'Unione europea (Germania): le pagine aperte, la lingua scelta e i clic sui pulsanti di prenotazione e dell'app. Il tuo indirizzo internet viene cancellato e per questo non viene salvato nulla sul tuo dispositivo. Conserviamo questi dati per un anno al massimo." },
+      { "title": "Statistiche delle visite", "text": "Per capire come viene usato il sito, contiamo le visite con PostHog, su server nell'Unione europea (Germania): le pagine aperte, la lingua scelta e i clic sui pulsanti di prenotazione e dell'app. Il tuo indirizzo internet viene cancellato e per questo non viene salvato nulla sul tuo dispositivo. Perché più pagine aperte nello stesso giorno contino come una sola visita, PostHog trasforma il tuo indirizzo internet e il tuo browser in un codice che cambia ogni giorno e non dice chi sei. Conserviamo questi dati per un anno al massimo." },
       { "title": "Newsletter", "text": "Se ti iscrivi alla parola della settimana, il tuo indirizzo email e il tuo nome (se lo indichi) sono conservati da Brevo, un servizio di email con sede in Francia, su server nell'Unione europea. Servono solo per inviarti la newsletter. Per capire se le email sono utili, Brevo conta le aperture e i clic sui link. Puoi disiscriverti con un clic in fondo a ogni email, oppure chiederci di cancellare il tuo indirizzo." },
       { "title": "La lingua che scegli", "text": "Se scegli una lingua con il pulsante della bandiera, il tuo browser la ricorda, così la prossima volta il sito si apre in quella lingua. Questa scelta resta sul tuo dispositivo e non ci viene mai inviata." },
       { "title": "Altri servizi", "text": "Il sito è ospitato da Cloudflare e il codice delle statistiche è fornito da jsDelivr. Quando prenoti una lezione, lasci questo sito per Google Calendar, che ha la sua informativa sulla privacy. Come per qualsiasi sito, questi servizi vedono l'indirizzo internet del tuo dispositivo quando il tuo browser li contatta." },
       { "title": "I tuoi diritti", "text": "Puoi chiedere quali dati abbiamo su di te, o chiederne la cancellazione, scrivendo all'indirizzo qui sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali o all'autorità del tuo paese." }
     ],
-    "updated": "Ultimo aggiornamento: 16 novembre 2026"
+    "updated": "Ultimo aggiornamento: 17 dicembre 2026"
   },
   "notFound": {
     "title": "Pagina non trovata",

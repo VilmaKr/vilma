@@ -19,12 +19,32 @@ function clean(v) {
   return v;
 }
 // Set on a device once Vilma signs in there, so her visits stay uncounted even when she is signed out.
+// Also set by the link macedonianwithvilma.com/?moi (it ends here as ?moi), opened once on each phone or
+// computer of Vilma and Pierre; ?moi=non counts the device again.
 const MUTE = "elena-teacher";
 
 let ph = null;
 const waiting = []; // events from before the library has loaded
 let who = null;
 let off = !KEY || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+const ask = new URLSearchParams(location.search);
+if (ask.has("moi")) {
+  const counted = ask.get("moi") === "non";
+  let ok = true;
+  try { if (counted) localStorage.removeItem(MUTE); else localStorage.setItem(MUTE, "1"); } catch (e) { ok = false; }
+  if (!counted) off = true;
+  history.replaceState(null, "", location.pathname + location.hash);
+  const note = document.createElement("p");
+  note.setAttribute("role", "status");
+  note.textContent = !ok ? "Ce navigateur bloque la mémoire : impossible de retenir cet appareil."
+    : counted ? "Cet appareil est de nouveau compté dans les statistiques."
+    : "✓ Cet appareil n'est plus compté dans les statistiques (site et app).";
+  note.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;margin:0;"
+    + "padding:12px 18px;border-radius:12px;background:#1f1a17;color:#fff;font:15px/1.4 system-ui,sans-serif;"
+    + "box-shadow:0 6px 24px #0004;max-width:calc(100% - 32px);text-align:center";
+  document.body.append(note);
+  setTimeout(() => note.remove(), 8000);
+}
 try { if (localStorage.getItem(MUTE) === "1") off = true; } catch (e) { /* storage blocked */ }
 
 function send(name, props) {

@@ -122,13 +122,13 @@
     "intro": "Ce site présente les cours de macédonien de Vilma. Il n'a ni publicité, ni cookies, ni bannière de cookies.",
     "sections": [
       { "title": "Qui est responsable", "text": "Vilma Krstevska, professeure de macédonien. Pour toute question sur vos données, écrivez à <a href=\"mailto:krstevska.vilma95@gmail.com\">krstevska.vilma95@gmail.com</a>." },
-      { "title": "Statistiques de visite", "text": "Pour comprendre comment le site est utilisé, nous comptons les visites avec PostHog, sur des serveurs situés dans l'Union européenne (Allemagne) : les pages ouvertes, la langue choisie et les clics sur les boutons de réservation et de l'app. Votre adresse internet est supprimée et rien n'est enregistré sur votre appareil pour cela. Nous gardons ces données un an au maximum." },
+      { "title": "Statistiques de visite", "text": "Pour comprendre comment le site est utilisé, nous comptons les visites avec PostHog, sur des serveurs situés dans l'Union européenne (Allemagne) : les pages ouvertes, la langue choisie et les clics sur les boutons de réservation et de l'app. Votre adresse internet est supprimée et rien n'est enregistré sur votre appareil pour cela. Pour que plusieurs pages ouvertes le même jour comptent comme une seule visite, PostHog transforme votre adresse internet et votre navigateur en un code qui change chaque jour et ne dit pas qui vous êtes. Nous gardons ces données un an au maximum." },
       { "title": "Newsletter", "text": "Si vous vous inscrivez au mot de la semaine, votre adresse e-mail et votre prénom (si vous le donnez) sont conservés par Brevo, un service d'e-mails basé en France, sur des serveurs de l'Union européenne. Ils servent uniquement à vous envoyer la newsletter. Pour savoir si les e-mails sont utiles, Brevo compte les ouvertures et les clics sur les liens. Vous pouvez vous désinscrire en un clic en bas de chaque e-mail, ou nous demander de supprimer votre adresse." },
       { "title": "Votre choix de langue", "text": "Si vous choisissez une langue avec le bouton drapeau, votre navigateur s'en souvient, pour que le site s'ouvre dans cette langue la prochaine fois. Ce choix reste sur votre appareil et ne nous est jamais envoyé." },
       { "title": "Autres services", "text": "Le site est hébergé par Cloudflare, et le code des statistiques est fourni par jsDelivr. Quand vous réservez un cours, vous quittez ce site pour Google Agenda, qui a sa propre politique de confidentialité. Comme pour tout site web, ces services voient l'adresse internet de votre appareil quand votre navigateur les contacte." },
       { "title": "Vos droits", "text": "Vous pouvez demander ce que nous savons de vous, ou demander que ce soit effacé, en écrivant à l'adresse ci-dessus. Vous pouvez aussi déposer une réclamation auprès de la CNIL ou de l'autorité de protection des données de votre pays." }
     ],
-    "updated": "Dernière mise à jour : 16 novembre 2026"
+    "updated": "Dernière mise à jour : 17 décembre 2026"
   },
   "notFound": {
     "title": "Page introuvable",
