@@ -114,7 +114,8 @@
   },
   "footer": {
     "privacy": "Privacy",
-    "contact": "Contatti"
+    "contact": "Contatti",
+    "alphabet": "L'alfabeto macedone"
   },
   "privacy": {
     "title": "Privacy",
@@ -129,6 +130,60 @@
       { "title": "I tuoi diritti", "text": "Puoi chiedere quali dati abbiamo su di te, o chiederne la cancellazione, scrivendo all'indirizzo qui sopra. Puoi anche presentare reclamo al Garante per la protezione dei dati personali o all'autorità del tuo paese." }
     ],
     "updated": "Ultimo aggiornamento: 17 dicembre 2026"
+  },
+  "alphabet": {
+    "metaTitle": "L'alfabeto macedone: 31 lettere e come si pronunciano",
+    "description": "Le 31 lettere dell'alfabeto cirillico macedone, come si pronuncia ognuna e una parola per esercitarti. Poi prova gratis la lezione sull'alfabeto nell'app Elena.",
+    "eyebrow": "Impara a leggere il macedone",
+    "title": "L'alfabeto macedone: 31 lettere, una sola regola",
+    "intro": "Il macedone si scrive in cirillico. Ogni lettera si legge sempre allo stesso modo: imparale una volta e potrai leggere ad alta voce qualsiasi parola.",
+    "lettersTitle": "Le 31 lettere",
+    "lettersNote": "Sotto ogni lettera: come si scrive in lettere latine e una parola per esercitarti.",
+    "tipsTitle": "A cosa fare attenzione",
+    "vowels": { "title": "5 vocali facili", "text": "Si pronunciano come in italiano." },
+    "lookalikes": { "title": "Falsi amici", "text": "Sembrano lettere latine, ma non si leggono allo stesso modo." },
+    "sounds": { "title": "Suoni nuovi", "text": "Prenditi il tuo tempo con queste." },
+    "say": {
+      "а": "a di “casa”",
+      "е": "e di “bene”",
+      "и": "i di “vino”",
+      "о": "o di “porta”",
+      "у": "u di “luna”",
+      "в": "v di “vino”",
+      "н": "n di “naso”",
+      "р": "r, come in italiano",
+      "с": "s di “sole”",
+      "х": "h aspirata, come la “jota” spagnola",
+      "ј": "i di “ieri”",
+      "ж": "j francese di “jour”",
+      "ч": "c di “ciao”",
+      "ш": "sc di “scena”",
+      "ц": "z di “pizza”",
+      "џ": "g di “gelato”",
+      "ѕ": "z di “zero”",
+      "љ": "gl di “figlio”",
+      "њ": "gn di “gnocchi”",
+      "ќ": "k morbida, tra “k” e “ci”",
+      "ѓ": "g morbida, tra “gh” e “gi”"
+    },
+    "cta": {
+      "title": "Prova gratis la lezione 1",
+      "text": "L'alfabeto in 12 minuti con Elena, nell'app: brevi esercizi per leggere i primi cartelli all'aeroporto di Skopje.",
+      "button": "Inizia la lezione 1",
+      "book": "Oppure leggi ad alta voce con me in una prima lezione gratuita"
+    },
+    "faqTitle": "Le domande che mi fanno",
+    "faq": [
+      { "q": "Quante lettere ha l'alfabeto macedone?", "a": "31: 5 vocali e 26 consonanti. Ogni lettera corrisponde a un solo suono, e ogni suono a una sola lettera." },
+      { "q": "È lo stesso alfabeto del russo o del serbo?", "a": "Anche questo è cirillico, ma non proprio lo stesso. È molto vicino al serbo: il macedone ha Ѓ e Ќ dove il serbo ha Ђ e Ћ, più Ѕ, che esiste solo in macedone. Il russo ha lettere che il macedone non usa, come Я, Ю o Щ, e non ha Ј, Љ, Њ, Џ, Ѓ, Ќ né Ѕ." },
+      { "q": "Come scrivo in cirillico sul telefono?", "a": "Aggiungi la tastiera “macedone” nelle impostazioni del telefono o del computer. Nell'app Elena trovi anche i pulsanti con le lettere sotto le domande da scrivere." }
+    ],
+    "home": {
+      "eyebrow": "Primo passo",
+      "title": "Inizia dall'alfabeto",
+      "text": "Le 31 lettere, come si pronuncia ognuna e una parola per esercitarti. Ogni lettera si legge sempre allo stesso modo.",
+      "link": "Scopri l'alfabeto"
+    }
   },
   "notFound": {
     "title": "Pagina non trovata",

@@ -114,7 +114,8 @@
   },
   "footer": {
     "privacy": "Privacy",
-    "contact": "Contact"
+    "contact": "Contact",
+    "alphabet": "The Macedonian alphabet"
   },
   "privacy": {
     "title": "Privacy",
@@ -129,6 +130,60 @@
       { "title": "Your rights", "text": "You can ask what we know about you, or ask us to delete it, by writing to the address above. You can also complain to your data protection authority." }
     ],
     "updated": "Last updated: 17 December 2026"
+  },
+  "alphabet": {
+    "metaTitle": "The Macedonian alphabet: 31 letters and how to say them",
+    "description": "All 31 letters of the Macedonian Cyrillic alphabet, how to say each one, and a word to practise with. Then try the free alphabet lesson in the Elena app.",
+    "eyebrow": "Learn to read Macedonian",
+    "title": "The Macedonian alphabet: 31 letters, one rule",
+    "intro": "Macedonian is written in Cyrillic. Each letter is always read the same way: learn them once and you can read any word aloud.",
+    "lettersTitle": "The 31 letters",
+    "lettersNote": "Under each letter: how it is written in Latin letters, and a word to practise with.",
+    "tipsTitle": "What to watch out for",
+    "vowels": { "title": "5 easy vowels", "text": "They sound like the vowels in Italian or Spanish." },
+    "lookalikes": { "title": "False friends", "text": "They look like English letters, but they don't sound the same." },
+    "sounds": { "title": "New sounds", "text": "Take your time with these." },
+    "say": {
+      "а": "a in “father”",
+      "е": "e in “bed”",
+      "и": "ee in “see”",
+      "о": "o in “not”",
+      "у": "oo in “moon”",
+      "в": "v in “very”",
+      "н": "n in “no”",
+      "р": "a rolled r",
+      "с": "s in “sun”, never z",
+      "х": "a rough h, like “ch” in Scottish “loch”",
+      "ј": "y in “yes”",
+      "ж": "s in “measure”",
+      "ч": "ch in “chair”",
+      "ш": "sh in “shop”",
+      "ц": "ts in “cats”",
+      "џ": "j in “jungle”",
+      "ѕ": "dz in “adze”",
+      "љ": "a soft l, like “lli” in “million”",
+      "њ": "ny in “canyon”",
+      "ќ": "a soft k, between “k” and “ch”",
+      "ѓ": "a soft g, between “g” and “j”"
+    },
+    "cta": {
+      "title": "Try lesson 1 for free",
+      "text": "The alphabet in 12 minutes with Elena, in the app: short exercises to read your first signs at Skopje airport.",
+      "button": "Start lesson 1",
+      "book": "Or read aloud with me in a free first lesson"
+    },
+    "faqTitle": "Questions people ask",
+    "faq": [
+      { "q": "How many letters are in the Macedonian alphabet?", "a": "31: 5 vowels and 26 consonants. Each letter stands for one sound, and each sound has one letter." },
+      { "q": "Is it the same as the Russian or Serbian alphabet?", "a": "It is Cyrillic too, but not quite the same. It is very close to Serbian: Macedonian has Ѓ and Ќ where Serbian has Ђ and Ћ, plus Ѕ, which only Macedonian has. Russian has letters Macedonian doesn't use, like Я, Ю or Щ, and it has none of Ј, Љ, Њ, Џ, Ѓ, Ќ or Ѕ." },
+      { "q": "How do I type Cyrillic on my phone?", "a": "Add the Macedonian keyboard in your phone or computer settings. In the Elena app, letter buttons also appear under the typing questions." }
+    ],
+    "home": {
+      "eyebrow": "First step",
+      "title": "Start with the alphabet",
+      "text": "The 31 letters, how to say each one, and a word to practise with. Each letter is always read the same way.",
+      "link": "See the alphabet"
+    }
   },
   "notFound": {
     "title": "Page not found",
