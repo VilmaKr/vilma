@@ -3,15 +3,17 @@ import skopje from "./skopje.js";
 import ohrid from "./ohrid.js";
 import bitola from "./bitola.js";
 import strumica from "./strumica.js";
+import krusevo from "./krusevo.js";
 
 export const TOWNS = [
   { id: "skopje", mk: "Скопје", en: "Skopje", level: "A1", line: { mk: "Елена пристигнува во главниот град.", en: "Elena arrives in the capital." }, lessons: skopje },
   { id: "ohrid", mk: "Охрид", en: "Ohrid", level: "A1", line: { mk: "Една недела на езерото.", en: "A week by the lake." }, lessons: ohrid },
   { id: "bitola", mk: "Битола", en: "Bitola", level: "A1", line: { mk: "Кафе на Широк сокак со нови пријатели.", en: "Coffee on Širok Sokak with new friends." }, lessons: bitola },
   { id: "strumica", mk: "Струмица", en: "Strumica", level: "A1", line: { mk: "Пазар полн со бои и вкусна храна.", en: "A market full of colour and good food." }, lessons: strumica },
+  { id: "krusevo", mk: "Крушево", en: "Kruševo", level: "A1", line: { mk: "Највисокиот град, меѓу облаците.", en: "The highest town, up among the clouds." }, lessons: krusevo },
 ];
 export const COMING = [
-  { id: "krusevo", mk: "Крушево", en: "Kruševo", line: { mk: "Највисокиот град, меѓу облаците.", en: "The highest town, up among the clouds." } },
+  { id: "prilep", mk: "Прилеп", en: "Prilep", line: { mk: "Градот под Марковите Кули.", en: "The town below Marko's Towers." } },
 ];
 
 export const LESSONS = TOWNS.flatMap((t, ti) => t.lessons.map((l, li) => ({ ...l, town: t, townIndex: ti, index: li })));
@@ -33,4 +35,7 @@ export const PLACEMENT = [
   { town: 3, q: "Едно јаболко, две ___.", en: "One apple, two apples.", o: ["јаболка", "јаболки", "јаболкови", "јаболко"] },
   { town: 3, q: "Тие ___ во Струмица.", en: "They live in Strumica.", o: ["живеат", "живее", "живееме", "живееш"] },
   { town: 3, q: "Теа е сестра на Марко. Таа е сестра ___.", en: "Tea is Marko's sister. She is his sister.", o: ["му", "ѝ", "ми", "ти"] },
+  { town: 4, q: "Ми е ___, затвори го прозорецот.", en: "I'm cold, close the window.", o: ["студено", "студен", "студена", "студени"] },
+  { town: 4, q: "___ е часот? — Осум и половина.", en: "What time is it? — Half past eight.", o: ["Колку", "Каде", "Кој", "Чиј"] },
+  { town: 4, q: "Утре ___ одам во Крушево.", en: "Tomorrow I'll go to Kruševo.", o: ["ќе", "нема", "сум", "да"] },
 ];

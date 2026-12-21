@@ -388,7 +388,7 @@ function test() {
       <p class="muted" style="max-width:52ch">${start === 0 ? t("Let's start at the very beginning, in Skopje. You'll be reading signs by the end of the first lesson!") : t("You already know the basics, so your journey starts in {town}. The earlier towns stay open if you want to review them.", { town: esc(t(town.en)) })}</p>
       <div class="row" style="justify-content:center"><a class="btn primary" href="#/lesson/${town.lessons[0].id}">${t("Start in {town}", { town: esc(t(town.en)) })}</a><a class="btn" href="#/">${t("See the journey")}</a></div></div>`;
   };
-  view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${talk("wave", "Колку знаеш?", "How much do you already know? Thirteen quick questions, getting harder. Two mistakes and we stop: that's your starting point.")}
+  view.innerHTML = `<div class="stack" style="margin-top:16px"><div class="card">${talk("wave", "Колку знаеш?", "How much do you already know? Sixteen quick questions, getting harder. Two mistakes and we stop: that's your starting point.")}
     <div class="row"><button type="button" class="btn primary" id="go">${t("Start the test")}</button><a class="btn ghost" href="#/">${t("Not now")}</a></div></div></div>`;
   document.getElementById("go").addEventListener("click", ask);
 }
