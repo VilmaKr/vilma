@@ -21,13 +21,42 @@ const elena = { en: elenaEn, fr: elenaFr, it: elenaIt, mk: elenaEn }[lang];
 const preply = (line: string) =>
   line.replace(/\{(rating|reviews|lessons)\}/g, (_, key: keyof typeof PREPLY) => String(PREPLY[key]));
 const arrow = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+
+// What Google should understand about the site: who Vilma is, her online lessons and the free Elena app.
+const root = Astro.site!.href;
+const home = new URL(`/${lang}/`, Astro.site).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${root}#website`, url: root, name: "Macedonian with Vilma", inLanguage: LANGUAGES.map((l) => l.code) },
+    { "@type": "Person", "@id": `${root}#vilma`, name: "Vilma Krstevska", jobTitle: t.meta.jobTitle, knowsAbout: "Macedonian language", url: home },
+    {
+      "@type": "Course",
+      name: t.meta.course,
+      description: t.meta.description,
+      url: home,
+      teaches: "Macedonian language",
+      provider: { "@id": `${root}#vilma` },
+      hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", instructor: { "@id": `${root}#vilma` } },
+    },
+    {
+      "@type": "WebApplication",
+      name: "Elena",
+      description: t.meta.app,
+      url: APP_URL,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    },
+  ],
+};
 ---
 
-<Layout lang={lang} title={t.meta.title} description={t.meta.description}>
+<Layout lang={lang} title={t.meta.title} description={t.meta.description} jsonLd={jsonLd}>
   <section class="wrap hero">
     <div class="hero-text">
-      <p class="eyebrow">{t.hero.eyebrow}</p>
-      <h1 class="title">{t.hero.title}</h1>
+      {/* The eyebrow ("Macedonian teacher · online lessons") is inside the h1, so Google reads those words in the main title. */}
+      <h1 class="title"><span class="eyebrow">{t.hero.eyebrow}</span> {t.hero.title}</h1>
       <p class="lead">{t.hero.subtitle}</p>
       <div class="actions">
         <a class="btn btn-red" href={BOOKING_URL} data-track="booking_clicked" data-place="hero">
@@ -187,6 +216,13 @@ const arrow = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" strok
     font-size: clamp(40px, 6vw, 66px);
     line-height: 1.05;
     letter-spacing: -0.01em;
+  }
+  /* The eyebrow inside the h1 looks as it did when it was its own line above it. */
+  .hero h1 .eyebrow {
+    display: block;
+    margin-bottom: 24px;
+    font-family: var(--font-body);
+    line-height: 1.5;
   }
   .actions {
     display: flex;

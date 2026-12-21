@@ -1,7 +1,10 @@
 {
   "meta": {
-    "title": "Learn Macedonian with Vilma | Online lessons",
-    "description": "Personal online Macedonian lessons with Vilma: real conversation from the first lesson, for your family, your travels or the love of the language. Your first lesson is free."
+    "title": "Learn Macedonian Online | Macedonian Lessons with Vilma",
+    "description": "Learn Macedonian online with Vilma, a Macedonian teacher. Your first lesson is free. Real conversation from day one, for your family, travels or roots.",
+    "jobTitle": "Macedonian teacher",
+    "course": "Online Macedonian lessons",
+    "app": "Free app to learn Macedonian"
   },
   "nav": {
     "lessons": "My lessons",
@@ -132,8 +135,8 @@
     "updated": "Last updated: 16 November 2026"
   },
   "alphabet": {
-    "metaTitle": "The Macedonian alphabet: 31 letters and how to say them",
-    "description": "All 31 letters of the Macedonian Cyrillic alphabet, how to say each one, and a word to practise with. Then try the free alphabet lesson in the Elena app.",
+    "metaTitle": "Macedonian alphabet: 31 letters and how to say them",
+    "description": "Learn the Macedonian alphabet: all 31 Cyrillic letters, how to say each one and a word to practise. Then try the free alphabet lesson in the Elena app.",
     "eyebrow": "Learn to read Macedonian",
     "title": "The Macedonian alphabet: 31 letters, one rule",
     "intro": "Macedonian is written in Cyrillic. Each letter is always read the same way: learn them once and you can read any word aloud.",

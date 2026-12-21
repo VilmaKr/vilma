@@ -1,7 +1,10 @@
 {
   "meta": {
-    "title": "Apprenez le macédonien avec Vilma | Cours en ligne",
-    "description": "Cours de macédonien en ligne et personnalisés avec Vilma : de vraies conversations dès le premier cours, pour votre famille, vos voyages ou le plaisir de la langue. Le premier cours est gratuit."
+    "title": "Cours de macédonien en ligne | Apprenez avec Vilma",
+    "description": "Apprendre le macédonien en ligne avec Vilma, professeure. Premier cours gratuit. De vraies conversations dès le début, pour votre famille ou vos voyages.",
+    "jobTitle": "Professeure de macédonien",
+    "course": "Cours de macédonien en ligne",
+    "app": "App gratuite pour apprendre le macédonien"
   },
   "nav": {
     "lessons": "Mes cours",
@@ -133,7 +136,7 @@
   },
   "alphabet": {
     "metaTitle": "L'alphabet macédonien : les 31 lettres et leur prononciation",
-    "description": "Les 31 lettres de l'alphabet cyrillique macédonien, comment prononcer chacune et un mot pour s'entraîner. Puis essayez la leçon gratuite sur l'alphabet dans l'app Elena.",
+    "description": "Les 31 lettres de l'alphabet macédonien, comment prononcer chacune et un mot pour s'entraîner. Puis la leçon gratuite sur l'alphabet dans l'app Elena.",
     "eyebrow": "Apprendre à lire le macédonien",
     "title": "L'alphabet macédonien : 31 lettres, une seule règle",
     "intro": "Le macédonien s'écrit en cyrillique. Chaque lettre se lit toujours de la même façon : apprenez-les une fois, et vous pourrez lire n'importe quel mot à voix haute.",

@@ -12,8 +12,10 @@ interface Props {
   page?: string;
   // Pages Google should not list (e.g. the "thanks" page after a newsletter sign-up).
   noindex?: boolean;
+  // Facts for Google about the page (who teaches, what, the app), as schema.org data. See the home page.
+  jsonLd?: object;
 }
-const { lang, title, description, page = "", noindex = false } = Astro.props;
+const { lang, title, description, page = "", noindex = false, jsonLd } = Astro.props;
 const site = Astro.site!;
 const url = (code: string) => new URL(`/${code}/${page}`, site).href;
 ---
@@ -44,6 +46,7 @@ const url = (code: string) => new URL(`/${code}/${page}`, site).href;
     <meta property="og:url" content={url(lang)} />
     <meta property="og:image" content={new URL("/logo.png", site).href} />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
   </head>
   <body>
     <Header lang={lang} page={page} />
