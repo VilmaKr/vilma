@@ -5,6 +5,7 @@ import Chat from "../../components/Chat.astro";
 import Newsletter from "../../components/Newsletter.astro";
 import { APP_URL, BOOKING_URL, LANGUAGES, texts, type Language } from "../../i18n";
 import { PREPLY, REVIEWS } from "../../reviews";
+import { LETTERS } from "../../alphabet";
 import elenaEn from "../../assets/elena-en.png";
 import elenaFr from "../../assets/elena-fr.png";
 import elenaIt from "../../assets/elena-it.png";
@@ -130,7 +131,17 @@ const jsonLd = {
 
   <section class="wrap abc-wrap" aria-labelledby="abc-title">
     <div class="abc">
-      <p class="abc-letters" lang="mk" aria-hidden="true">Аа Бб Вв<br />Ѓѓ Ѕѕ Џџ</p>
+      {/* The first six letters, in alphabet order, each with how it sounds (from src/alphabet.ts). */}
+      <p class="abc-letters" lang="mk" aria-hidden="true">
+        {
+          LETTERS.slice(0, 6).map((l) => (
+            <span class="abc-letter">
+              {l.upper + l.lower}
+              <span class="abc-sound" lang="mk-Latn">{l.latin}</span>
+            </span>
+          ))
+        }
+      </p>
       <div class="abc-text">
         <p class="eyebrow">{t.alphabet.home.eyebrow}</p>
         <h2 class="title" id="abc-title">{t.alphabet.home.title}</h2>
@@ -403,12 +414,26 @@ const jsonLd = {
     background: var(--sun-soft);
     border-radius: 20px;
     padding: 18px 24px;
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: 20px;
+    row-gap: 8px;
+    text-align: center;
     font-family: var(--font-title);
     font-weight: 700;
     font-size: 30px;
-    line-height: 1.35;
+    line-height: 1.2;
     letter-spacing: 0.04em;
     color: var(--red-text);
+  }
+  .abc-sound {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: normal;
+    color: var(--muted);
   }
   .abc-text {
     flex: 1 1 320px;
