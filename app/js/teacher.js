@@ -41,6 +41,23 @@ function question(ref) {
   return { lesson: l, text: s ? [s.q, s.en].filter(Boolean).join(" — ") : `Question ${ref.index + 1}` };
 }
 const tries = (c) => `ratée ${c.wrong} fois sur ${c.seen}`;
+// Each student can write anything in their own saved progress. Keep only real numbers where the page expects
+// numbers, so a tampered account can't put code in Vilma's page or stop it from loading.
+const num = (x, max = 1e6) => Math.min(Math.max(Math.trunc(Number(x)) || 0, 0), max);
+const obj = (x) => x && typeof x === "object" ? x : {};
+function tidy(d) {
+  if (!d) return null; // the database function doesn't send the details yet
+  const s = obj(d.streak);
+  return {
+    level: d.level, startTown: num(d.startTown),
+    streak: { count: num(s.count), last: s.last == null ? null : num(s.last) },
+    lessons: Object.fromEntries(Object.entries(obj(d.lessons)).map(([id, l]) =>
+      [id, { done: obj(l).done === true, suns: num(obj(l).suns, 3), best: Math.min(Math.max(Number(obj(l).best) || 0, 0), 1) }])),
+    cards: Object.fromEntries(Object.entries(obj(d.cards)).filter(([, c]) => obj(c).ref && typeof c.ref === "object").map(([id, c]) =>
+      [id, { kind: c.kind, box: num(c.box), due: num(c.due), seen: num(c.seen), wrong: num(c.wrong),
+        ref: { mk: String(c.ref.mk ?? ""), en: String(c.ref.en ?? ""), lesson: String(c.ref.lesson ?? ""), index: num(c.ref.index) } }])),
+  };
+}
 // Students opened on the page stay open when it redraws.
 const opened = new Set();
 
@@ -62,7 +79,7 @@ async function draw(view, sb, me) {
     return;
   }
   // Vilma has an account too: she is not one of her students.
-  const students = people.filter((p) => p.email !== me.email);
+  const students = people.filter((p) => p.email !== me.email).map((p) => ({ ...p, progress: tidy(p.progress) }));
   const seen = (p) => [p.last_sign_in, p.last_activity].filter(Boolean).sort().pop();
   const open = reports.filter((r) => r.status === "new");
 
